@@ -10,3 +10,8 @@ Echo is a choice-driven narrative game about cyberbullying, for ages 12–16, by
 - Play online: <https://lolocret.github.io/head-md-play-to-prevention/code/> (the computer shows a QR code, the phone scans it and becomes the remote)
 - Play locally: run `npm start` in this folder, then open the address it prints (`npm run tunnel` also makes the phone work from any network)
 - Playable prototype: [code](code/)
+
+## Design document
+Echo World – Future 2041: structure of the story, the locations and the 3 endings.
+
+![Echo design document](process/design-document/design-document.jpg)
