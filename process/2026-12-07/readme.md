@@ -5,9 +5,28 @@ Diagram of Echo's core game loop, drawn after the paper prototype crash test ([b
 ![Echo game loop diagram](game-loop-diagram.jpg)
 
 ## Crash test
-Testing the paper prototype with another group.
+Testing the paper prototype with the other groups.
 
-![Crash test of the paper prototype](crash-test.jpg)
+![Crash test 1](crash-test-01.jpg)
+![Crash test 2](crash-test-02.jpg)
+![Crash test 3](crash-test-03.jpg)
+![Crash test 4](crash-test-04.jpg)
+![Crash test 5](crash-test-05.jpg)
+![Crash test 6](crash-test-06.jpg)
+![Crash test 7](crash-test-07.jpg)
+
+## Feedback from the crash test
+- **The flower used to move around is not clear.** Players did not understand that the flower is how you go from one place to another.
+- **Two devices (computer + phone) is confusing.** The player has to look at two screens and understand how they relate.
+
+## What we changed
+- One device only, on mobile: **Story screen, then Selection screen, then Story, then Selection**, one single red thread.
+- Moving from one place to another now comes from the story itself, not from a flower to interpret.
+
+## Reference shown in class
+The gameplay loop of another project (Worldwise): title, preparation, itineraries, routes, tableaux, publication, debrief.
+
+![Gameplay loop reference](gameplay-loop-reference.jpg)
 
 ## Paper prototype
 Pencil drawings, one scene per frame: the story screen (a drawing and its caption), then the Nexus screen (the choices), and so on. The choice you pick is highlighted in green.
