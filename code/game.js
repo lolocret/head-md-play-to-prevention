@@ -23,6 +23,10 @@ const readyMsg = () => ({ type: "ready", french });   // the introduction is ove
 const available = b => !b.if || ((b.if.bondMin === undefined || state.bond >= b.if.bondMin) && (!b.if.anyFlag || b.if.anyFlag.some(f => state.flags[f])));
 function nextAvailable(i) { while (i < STORY.beats.length && !available(STORY.beats[i])) i++; return i; }
 
+// La fleur dans les cheveux d'Echo (histoire) montre l'état d'Echo : elle s'ouvre avec le lien, fane et perd ses pétales avec le harcèlement
+function syncHairFlowers() {
+  document.querySelectorAll(".hairFlower").forEach(e => Flower.render(e, bloomValue(), 0, goneCount()));
+}
 function restart() {
   state = newState();
   Petals.clear();
@@ -264,6 +268,7 @@ function renderScreen() {
   // Ambiance : --mood va de 0 (Echo isolé·e, harcelé·e) à 1 (Echo accepté·e). arcane.css s'en sert pour doser le lilas et le bleu-gris à l'écran.
   document.body.style.setProperty("--mood", bloomValue().toFixed(2));
   document.body.dataset.stage = stage();
+  syncHairFlowers();
   Petals.set(phase === "title" || phase === "intro" || phase === "phone" ? 0 : goneCount());   // les pétales tombent avec le harcèlement
 
   if (phase === "title") return;

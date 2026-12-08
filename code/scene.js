@@ -95,7 +95,9 @@ const Scene = (() => {
       img.className = "fig-img";
       d.appendChild(img);
       if (c.n) { const l = document.createElement("small"); l.textContent = c.n; d.appendChild(l); }
+      if (n.id === "echo") { const hf = document.createElement("span"); hf.className = "hairFlower"; d.appendChild(hf); }   // la fleur dans ses cheveux : ses pétales fanent et tombent avec le harcèlement
       el.appendChild(d);
+      if (typeof syncHairFlowers === "function") syncHairFlowers();
     };
     const ready = Assets.img(src);
     if (ready) return show(ready.cloneNode());   // already loaded at the start: it appears at once

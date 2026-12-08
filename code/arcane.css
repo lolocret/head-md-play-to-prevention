@@ -456,3 +456,20 @@ body:has(#sheet:not([hidden])) #gaugeBox, body:has(#memeMaker:not([hidden])) #ga
 @keyframes pingDot { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.35); opacity:.65; } }
 @media (prefers-reduced-motion: reduce) { #toChoose.ping::after { animation:none; } }
 #body { white-space:pre-line; }
+
+/* ---------- JAUGE : seulement sur les écrans de choix (Nexus), en haut, pleine largeur ---------- */
+body:not(.sel) #gaugeBox { display:none !important; }
+#gaugeBox { top:calc(env(safe-area-inset-top) + 50px) !important; bottom:auto !important; }
+#gauge { gap:10px; }
+.gflower svg { width:32px !important; height:32px !important; }
+#gaugeBar { height:6px !important; }
+html.role-solo #app { padding-bottom:calc(env(safe-area-inset-bottom) + 12px) !important; }
+html.role-phone #choiceView, html.role-phone #choiceView.emojiMode { padding-top:calc(env(safe-area-inset-top) + 96px) !important; }
+html.role-solo #thread, html.role-solo #list, html.role-solo #journalView { margin-top:52px; }
+#toChoose { bottom:calc(env(safe-area-inset-bottom) + 28px) !important; }
+/* ---------- FLEUR DANS LES CHEVEUX D'ECHO ---------- */
+#scene .sprite .hairFlower { position:absolute; left:2%; top:-2%; width:44%; aspect-ratio:1; pointer-events:none; filter:drop-shadow(0 0 8px rgba(166,159,214,.8)); }
+#scene .sprite .hairFlower svg { width:100%; height:100%; display:block; }
+.hairFlower .stem { display:none; }
+.hairFlower .head { transform-origin:24px 26px !important; }
+#scene .sprite .hairFlower { left:50%; top:-3%; width:30%; transform:translate(-30%, 0); }
