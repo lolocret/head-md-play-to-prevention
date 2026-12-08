@@ -32,3 +32,9 @@ In the game the lines glow lilac on a transparent background and fade at the fee
 - **Gauge**: a flower and a thin bar under the Nexus bar, only on the choice screens.
 - **Petals**: Echo's hair is a flower of petals. The more she is harassed, the more petals wilt and fall, and they stay on the screen.
 - **Nexus**: introduced at the start as the player's controller. Every choice goes through it.
+
+## Scene 2: the first "Hello"
+
+![Scene 2 in the game](scene-2-screenshot.png)
+
+The classroom picture is replaced by an illustration made for this scene: Echo (the blue hologram) and the student reach for each other and their hands pass through. The "HA" laughs are drawn in the picture, so no characters are added on top. The story text sits in a thought cloud at the top, and the *Choisir* button at the bottom.
