@@ -253,6 +253,9 @@ function renderScreen() {
   $("echoCard").hidden = true; document.body.classList.remove("ended");
   updateGauge();
   updateJournal();
+  // Ambiance : --mood va de 0 (Echo isolé·e, harcelé·e) à 1 (Echo accepté·e). arcane.css s'en sert pour doser le lilas et le bleu-gris à l'écran.
+  document.body.style.setProperty("--mood", bloomValue().toFixed(2));
+  document.body.dataset.stage = stage();
 
   if (phase === "title") return;
   if (phase === "intro") return renderIntro();
@@ -397,6 +400,7 @@ Scene.init($("scene"));   // nothing is drawn yet: the pictures load first (see 
   });
   Assets.preload(list, p => { $("loaderFill").style.width = Math.round(p * 100) + "%"; }).then(() => {
     render();                                   // the pictures are ready: show the title page
+    ["couloir", "classe", "toit", "serre", "chambre", "altaya"].forEach(id => Paint.get(Assets.url(`images/${id}.png`), () => {}));   // les décors sont peints en arrière-plan (paint.js)
     $("loader").classList.add("done");
     setTimeout(() => { $("loader").hidden = true; }, 600);
   });

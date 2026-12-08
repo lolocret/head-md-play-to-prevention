@@ -48,3 +48,12 @@ cd server
 npm run tunnel
 ```
 This starts the server and opens a free Cloudflare tunnel (needs `cloudflared`). The terminal prints a public address: open it on the phone. While the tunnel is open, anyone with the address can open the game: use it for tests only.
+
+## Direction artistique
+Palette (voir `process/2026-12-08`) : lilas `#8980BF` (Echo et ce qu'on peut toucher), indigo `#4C5B92` (le monde), bleu nuit `#1E2E48` (ombres), bleu-gris `#8DAEBD` (interface), lavande pâle `#DEE1F4` (texte). Tout est original, aucun asset d'une autre œuvre.
+- **Interface « Apple »** (`arcane.css`) : police système (SF Pro sur iPhone, Inter ailleurs), cartes en verre dépoli, arrondis nets, un seul bouton plein en lilas. Réglages : `--radius`, `--glass`, `--accent`.
+- **Décors peints** (`paint.js`) : chaque image de lieu est transformée une fois en peinture (filtre de Kuwahara, couleurs de la palette, halos lilas sur les sources de lumière). Réglages en haut du fichier : `PAINT.radius` (taille des coups de pinceau), `PAINT.width` (précision), `PAINT.bright` (luminosité), `PAINT.grade` (part de la palette), `HALO`. `PAINT.on = false` désactive l'effet.
+- **Personnages** (`arcane.css` + filtre `#ink` dans `index.html`) : ombre de contact, lumière de bord, contour d'encre brisé.
+- **Echo** : seul élément lumineux (lilas). Aux stades 1 à 3, son glitch se fragmente en coups de pinceau, à environ 12 images par seconde (filtres `#brushGlitch1` et `#brushGlitch2`).
+- **Ambiance** : `game.js` pose `--mood` (0 = Echo isolé·e, 1 = Echo accepté·e) et `data-stage` sur `body`. Plus Echo va mal, moins il y a de lilas et plus le bleu-gris recouvre l'écran.
+- **Mobiles lents** : si l'appareil a 4 cœurs ou moins, ou peu de mémoire, `paint.js` passe en version allégée (classe `lite` : pinceau plus petit, pas de filtre d'encre ni de glitch en filtre). Avec `prefers-reduced-motion`, il n'y a ni glitch ni clignotement.

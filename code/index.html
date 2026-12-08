@@ -5,13 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Echo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#0f1828">
   <link rel="stylesheet" href="mobile.css?v=20261208">
-  <link rel="stylesheet" href="arcane.css?v=20261208g">
+  <link rel="stylesheet" href="arcane.css?v=20261208h">
   <script>/* ?room=ABCD = the phone (remote); otherwise the computer (screen) */ (function () { const q = new URLSearchParams(location.search); document.documentElement.className = q.get("room") ? "role-phone" : q.get("duo") ? "role-screen" : "role-phone role-solo"; })();</script>
 </head>
-<body class="pre-game on-title">   <!-- no place is shown before the game: the title page starts clean -->
+<body class="pre-game on-title">
+  <!-- filtres SVG : contour d'encre brisé (personnages) et glitch en coups de pinceau (Echo) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.1" result="fat"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="fat" in2="n" scale="3" result="rough"/>
+      <feFlood flood-color="#0b1322" flood-opacity=".85"/><feComposite in2="rough" operator="in" result="line"/>
+      <feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="brushGlitch1" x="-10%" y="-5%" width="120%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.08" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26"/></filter>
+    <filter id="brushGlitch2" x="-10%" y="-5%" width="120%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.13" numOctaves="2" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="42"/></filter>
+  </svg>   <!-- no place is shown before the game: the title page starts clean -->
   <div id="loader"><b>ECHO</b><div id="loaderBar"><i id="loaderFill"></i></div><p id="loaderText"></p></div>
 
   <header id="gaugeBox">
@@ -179,12 +191,12 @@
     // The same page, two roles: the computer plays the story, the phone is the remote.
     const solo = document.documentElement.classList.contains("role-solo");
     const files = solo
-      ? ["story.js", "assets.js", "flower.js", "avatar.js", "cropper.js", "lib/peerjs.min.js", "link.js", "nexus.js", "scene.js", "game.js", "phone.js", "solo.js"]
+      ? ["story.js", "assets.js", "flower.js", "avatar.js", "cropper.js", "lib/peerjs.min.js", "link.js", "nexus.js", "paint.js", "scene.js", "game.js", "phone.js", "solo.js"]
       : Link_role() === "phone"
       ? ["story.js", "assets.js", "flower.js", "avatar.js", "cropper.js", "lib/peerjs.min.js", "link.js", "phone.js"]
-      : ["story.js", "assets.js", "flower.js", "avatar.js", "cropper.js", "lib/qrcode.min.js", "lib/peerjs.min.js", "link.js", "nexus.js", "scene.js", "game.js"];
+      : ["story.js", "assets.js", "flower.js", "avatar.js", "cropper.js", "lib/qrcode.min.js", "lib/peerjs.min.js", "link.js", "nexus.js", "paint.js", "scene.js", "game.js"];
     function Link_role() { return document.documentElement.classList.contains("role-phone") ? "phone" : "host"; }
-    const V = "20261208b";   // change it when publishing: browsers then fetch the new files
+    const V = "20261208c";   // change it when publishing: browsers then fetch the new files
     files.forEach(f => document.write('<script src="' + f + '?v=' + V + '"><\/script>'));
   </script>
 </body>

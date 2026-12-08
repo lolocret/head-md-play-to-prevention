@@ -37,18 +37,69 @@ button:active { transform:translateY(2px) scale(.98); box-shadow:0 1px 0 rgba(8,
 #scene .place-name { font-family:"Bodoni Moda", "Didot", serif; letter-spacing:3px; }
 @media (prefers-reduced-motion: reduce) { #scene .echo .fig-img { animation:none; } }
 
-/* ---------- from the paper prototype: pencil lines, hand-written captions, green highlighter on what you choose ---------- */
-:root { --hi:#dee1f4; --pencil:rgba(222,225,244,.75); --hand:"Patrick Hand", "Bradley Hand", "Segoe Print", cursive; }
-/* choices: sketched boxes in pencil, like the paper screens; the chosen one is highlighted in green */
-.choice, #choiceList button { font-family:var(--hand); font-size:20px; letter-spacing:.01em; background:linear-gradient(160deg, rgba(222,225,244,.10), rgba(30,46,72,.55)); border:2px solid var(--pencil); border-radius:14px 10px 15px 9px / 10px 15px 9px 14px; outline:1px solid rgba(222,225,244,.25); outline-offset:3px; }
-.choice small { font-family:var(--hand); }
-.choice:hover, .choice:active, .choice:focus-visible, .choice.chosen, .choice.selected, .choice.holding { border-color:var(--hi); outline-color:rgba(222,225,244,.5); box-shadow:0 0 0 3px rgba(222,225,244,.22), 0 0 18px rgba(222,225,244,.35), 0 3px 0 rgba(8,14,28,.7); }
-/* the story line: a hand-written caption under the drawing, in a thought cloud with a green marker line */
-#screenText #storyLine { font-family:var(--hand); font-size:clamp(21px, 5.6vw, 28px); line-height:1.3; padding:16px 20px; border:2px solid var(--hi); border-radius:28px 34px 26px 36px / 32px 26px 36px 28px; background:rgba(21,21,29,.62); box-shadow:0 0 0 4px rgba(222,225,244,.14), 0 6px 22px rgba(0,0,0,.5); text-shadow:none; max-width:min(92vw, 560px); }
-#screenText #storyLine.long { font-size:clamp(18px, 4.6vw, 23px); }
-#toChoose { font-family:var(--hand); font-size:22px; letter-spacing:.04em; border-color:var(--hi); box-shadow:0 0 0 3px rgba(222,225,244,.2), 0 3px 0 rgba(8,14,28,.7); }
-/* NEXUS: thin hand-drawn capitals */
-#status .brand, .gateLogo { font-family:var(--hand); font-weight:400; letter-spacing:.22em; }
+/* ---------- INTERFACE « APPLE » : police système, surfaces en verre dépoli, arrondis nets, une seule couleur d'accent (le lilas) ----------
+   Réglages : --radius (arrondi des cartes), --glass (fond des surfaces), --accent (couleur du bouton principal). */
+:root { --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, system-ui, sans-serif; --hand:var(--font);
+  --radius:18px; --glass:rgba(24,36,60,.58); --glass-line:rgba(222,225,244,.16); --accent:#8980bf; --hi:#dee1f4; --pencil:rgba(222,225,244,.55); }
+html, body { font-family:var(--font); letter-spacing:-.011em; -webkit-font-smoothing:antialiased; }
+button, input { font-family:var(--font); }
+button { border:1px solid var(--glass-line); border-radius:var(--radius); background:rgba(222,225,244,.10); -webkit-backdrop-filter:blur(22px) saturate(1.5); backdrop-filter:blur(22px) saturate(1.5); box-shadow:none; text-shadow:none; font-weight:600; letter-spacing:-.011em; transition:background .2s, transform .15s, opacity .2s; }
+button:active { transform:scale(.98); opacity:.85; box-shadow:none; }
+/* bouton principal : plein, couleur d'accent */
+#toChoose, #playBtn, #answer, html #playBtn, html #answer { background:var(--accent); color:#0b1322; border:0; font-size:17px; font-weight:600; letter-spacing:-.011em; min-height:52px; border-radius:16px; box-shadow:0 8px 24px rgba(137,128,191,.35); text-transform:none; }
+#toChoose { min-width:240px; font-family:var(--font); }
+#toChoose:active { transform:translateX(-50%) scale(.98); }
+/* les choix : cartes de verre */
+.choice, #choiceList button { font-family:var(--font); font-size:17px; font-weight:500; line-height:1.35; border-radius:var(--radius); border:1px solid var(--glass-line); outline:none; background:var(--glass); box-shadow:none; }
+.choice small { font-family:var(--font); font-weight:500; letter-spacing:.06em; color:#8daebd; }
+.choice:hover, .choice:active, .choice:focus-visible, .choice.chosen, .choice.selected, .choice.holding { border-color:var(--accent); background:rgba(137,128,191,.28); box-shadow:0 0 0 3px rgba(137,128,191,.25); }
+/* le texte de l'histoire : une carte de verre sous le décor */
+#screenText #storyLine { font-family:var(--font); font-size:clamp(17px, 4.6vw, 20px); font-weight:500; line-height:1.42; letter-spacing:-.011em; padding:16px 18px; border:1px solid var(--glass-line); border-radius:22px; background:rgba(15,24,40,.55); -webkit-backdrop-filter:blur(24px) saturate(1.5); backdrop-filter:blur(24px) saturate(1.5); box-shadow:0 10px 30px rgba(0,0,0,.35); text-shadow:none; text-align:left; max-width:min(92vw, 560px); }
+#screenText #storyLine.long { font-size:clamp(15px, 4vw, 17px); }
+/* titres : sobres, en police système */
+#gameName { font-family:var(--font); font-weight:800; letter-spacing:.16em; padding-left:.16em; font-size:clamp(54px, 19vw, 92px); background:linear-gradient(#fff, #dee1f4 50%, #8980bf); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; filter:drop-shadow(0 4px 24px rgba(137,128,191,.55)); }
+#tagline, #credits, #loader b, #loader p { font-family:var(--font); }
+#loader b { font-weight:800; letter-spacing:.16em; }
+#main h1, #gateText { font-family:var(--font); font-weight:700; letter-spacing:-.025em; color:#fff; text-shadow:none; }
+#main #body { font-family:var(--font); font-weight:500; }
+html.role-solo #main h1 { font-size:28px; }
+#status .brand, .gateLogo { font-family:var(--font); font-weight:600; letter-spacing:.22em; font-size:14px; }
+#scene .place-name { font-family:var(--font); font-weight:600; font-size:12px; letter-spacing:.16em; color:#dee1f4; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+/* la jauge d'Echo : lilas et bleu-gris (plus de vert ni de rouge) */
+#gaugeBar { height:6px; border-radius:3px; background:rgba(222,225,244,.18); overflow:hidden; }
+#gaugeFill { background:linear-gradient(90deg, #8daebd, #8980bf) !important; border-radius:3px; }
+/* grain plus léger : les surfaces de l'interface sont plates et froides */
+body::before { opacity:.22; } body.sel::after { opacity:0; }
+body::after { opacity:.16; }
+
+/* ---------- PERSONNAGES : ombre de contact peinte, lumière de bord, contour d'encre brisé ----------
+   Réglages : l'ombre (.sprite::after), la lumière de bord (drop-shadow lilas/bleu-gris), le contour (filtre #ink dans index.html). */
+#scene .sprite::after { content:""; position:absolute; left:50%; top:34cqh; width:80%; height:16px; transform:translate(-50%, -55%); background:radial-gradient(ellipse at center, rgba(8,14,28,.7), rgba(8,14,28,0) 70%); pointer-events:none; z-index:-1; }
+#scene .fig-img { filter:url(#ink) drop-shadow(-3px 0 3px rgba(141,174,189,.35)) drop-shadow(0 6px 10px rgba(8,14,28,.6)); }
+html.lite #scene .fig-img { filter:drop-shadow(0 6px 8px rgba(8,14,28,.6)); }
+
+/* ---------- ECHO L'HOLOGRAMME : seul élément lumineux (lilas), bords qui vibrent, glitch en coups de pinceau ----------
+   Cadence : environ 12 images par seconde (animation en steps). Plus le stade monte (stage1, stage2, stage3), plus le glitch est fréquent. */
+#scene .echo .fig-img { filter:drop-shadow(0 0 10px rgba(137,128,191,.95)) drop-shadow(0 0 2px rgba(222,225,244,.8)); opacity:.94; animation:none; }
+#scene .echo .fig-img, #scene .echo { animation-timing-function:steps(1, end); }
+#scene .echo.stage1 { animation:none; } #scene .echo.stage2 { animation:none; }
+#scene .echo.stage1 .fig-img { animation:echoGlitch1 1.5s steps(1, end) infinite; }
+#scene .echo.stage2 .fig-img, #scene .echo.stage3 .fig-img { animation:echoGlitch2 1s steps(1, end) infinite; }
+@keyframes echoGlitch1 { 0%,100% { transform:none; } 58% { transform:translateX(-3px) skewX(-2deg); opacity:.75; } 66% { transform:translateX(2px); opacity:.9; } 75% { transform:none; } }
+@keyframes echoGlitch2 {
+  0%,100% { transform:none; } 17% { transform:translateX(-5px) skewX(-3deg); filter:url(#brushGlitch1) drop-shadow(0 0 10px rgba(137,128,191,.95)); opacity:.7; }
+  25% { transform:translateX(3px); filter:url(#brushGlitch2) drop-shadow(0 0 10px rgba(137,128,191,.95)); } 33% { transform:none; }
+  58% { transform:translateX(6px) skewX(2deg); filter:url(#brushGlitch2) drop-shadow(0 0 10px rgba(137,128,191,.95)); opacity:.6; } 66% { transform:none; } }
+html.lite #scene .echo.stage2 .fig-img, html.lite #scene .echo.stage3 .fig-img { animation-name:echoGlitch1; }
+@media (prefers-reduced-motion: reduce) { #scene .echo .fig-img, #scene .echo.stage1 .fig-img, #scene .echo.stage2 .fig-img, #scene .echo.stage3 .fig-img { animation:none !important; } }
+
+/* ---------- AMBIANCE : suit l'histoire grâce à --mood (0 = Echo isolé·e, 1 = Echo accepté·e), posée par game.js ----------
+   Beaucoup de lilas quand Echo est accepté·e ; le bleu-gris envahit l'écran quand Echo est harcelé·e. */
+#stage::before, #stage::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; transition:opacity 1.4s; }
+#stage::before { background:radial-gradient(75% 60% at 50% 40%, rgba(137,128,191,.7), rgba(137,128,191,0) 72%); mix-blend-mode:screen; opacity:calc(var(--mood, .6) * .55); }
+#stage::after { background:linear-gradient(rgba(141,174,189,.65), rgba(30,46,72,.55)); mix-blend-mode:soft-light; opacity:calc((1 - var(--mood, .6)) * .8); }
+body[data-stage="2"] #scene, body[data-stage="3"] #scene { filter:saturate(.7) contrast(1.05); }
+#scene { filter:contrast(1.05); }
 
 /* ---------- the joystick (replaces the flower sticker) ---------- */
 .joy { position:absolute; left:50%; top:52%; width:128px; height:128px; margin:-64px 0 0 -64px; border-radius:50%; touch-action:none; cursor:grab; z-index:2;
@@ -61,7 +112,7 @@ button:active { transform:translateY(2px) scale(.98); box-shadow:0 1px 0 rgba(8,
   }
 .stArea[data-zone="0"] .jg[data-k="0"], .stArea[data-zone="1"] .jg[data-k="1"], .stArea[data-zone="2"] .jg[data-k="2"] { border-top-color:var(--hi); border-top-style:solid; }
 .stArea[data-zone="0"] .sz[data-k="0"], .stArea[data-zone="1"] .sz[data-k="1"], .stArea[data-zone="2"] .sz[data-k="2"] { color:#fff; text-shadow:0 0 14px var(--hi); }
-.joyHint { position:absolute; left:0; right:0; bottom:8px; text-align:center; font:16px/1.2 var(--hand); color:rgba(222,225,244,.7); pointer-events:none; }
+.joyHint { position:absolute; left:0; right:0; bottom:10px; text-align:center; font:500 14px/1.2 var(--font); color:rgba(222,225,244,.7); pointer-events:none; }
 
 /* ---------- SUR ORDINATEUR : le jeu garde un format de téléphone, centré dans la fenêtre ----------
    Réglages : la largeur du cadre (--frame-w), sa hauteur max (--frame-h) et la marge autour (--frame-gap).

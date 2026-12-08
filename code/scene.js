@@ -2,12 +2,12 @@
 // there is nothing to walk or click here, the screen only displays.
 const Scene = (() => {
   const PLACES = {
-    couloir: { name: { fr: "Le couloir", en: "The hallway" }, sky: ["#1d2150", "#0c0e26"], glow: "#4df0ff" },
-    classe: { name: { fr: "Classe 3B", en: "Class 3B" }, sky: ["#2a2560", "#171340"], glow: "#8a5cff" },
-    toit: { name: { fr: "Le toit", en: "The roof" }, sky: ["#050a26", "#1a1245"], glow: "#ff4fc3" },
-    serre: { name: { fr: "La Serre", en: "La Serre" }, sky: ["#0a2a2e", "#0c1a2a"], glow: "#7dffb2" },
-    chambre: { name: { fr: "Chez toi", en: "At home" }, sky: ["#2a1838", "#150c20"], glow: "#ff4fc3" },
-    altaya: { name: { fr: "Altaya", en: "Altaya" }, sky: ["#1a1030", "#0a0a1c"], glow: "#4df0ff" },
+    couloir: { name: { fr: "Le couloir", en: "The hallway" }, sky: ["#1e2e48", "#0b1322"], glow: "#8daebd" },
+    classe: { name: { fr: "Classe 3B", en: "Class 3B" }, sky: ["#4c5b92", "#1e2e48"], glow: "#8980bf" },
+    toit: { name: { fr: "Le toit", en: "The roof" }, sky: ["#0b1322", "#4c5b92"], glow: "#8980bf" },
+    serre: { name: { fr: "La Serre", en: "La Serre" }, sky: ["#1e2e48", "#0b1322"], glow: "#8daebd" },
+    chambre: { name: { fr: "Chez toi", en: "At home" }, sky: ["#4c5b92", "#0b1322"], glow: "#8980bf" },
+    altaya: { name: { fr: "Altaya", en: "Altaya" }, sky: ["#1e2e48", "#0b1322"], glow: "#8980bf" },
   };
   // Characters: shown only when images/characters/<id>.png exists.
   const CHARACTER_FILES = ["echo"];   // the pictures that exist in images/characters (add "kovasko", "clarisse", "student" when their pictures are added)
@@ -68,7 +68,7 @@ const Scene = (() => {
     el.style.background = `radial-gradient(circle at 50% 30%, ${p.glow}33, transparent 60%), linear-gradient(${p.sky[0]}, ${p.sky[1]})`;
     el.innerHTML = "";
     const token = api.current;
-    loadBackground(api.current, url => { if (token === api.current && url) el.style.background = `url(${url}) center/cover`; });
+    loadBackground(api.current, url => { if (url) Paint.get(url, u => { if (token === api.current && u) el.style.background = `url(${u}) center/cover`; }); });   // l'image d'abord, puis sa version peinte (paint.js)
     const name = document.createElement("div"); name.className = "place-name";
     name.textContent = api.french ? p.name.fr : p.name.en; el.appendChild(name);
     const here = BEATS[api.beatId];
