@@ -15,7 +15,7 @@ body { background:
 /* paper grain and brush strokes over everything (the whole screen looks painted) */
 body::before, body::after { content:""; position:fixed; inset:0; z-index:9999; pointer-events:none; }
 body::before { background:var(--grain); mix-blend-mode:overlay; opacity:.5; }
-body::after { background:var(--brush), radial-gradient(ellipse at center, transparent 55%, rgba(12,12,8,.55) 100%); mix-blend-mode:multiply; opacity:.55; }
+body::after { background:var(--brush), radial-gradient(ellipse at center, transparent 55%, rgba(12,12,8,.55) 100%); mix-blend-mode:multiply; opacity:.28; }
 
 /* the painted world: color grade toward indigo / olive, rough painted edges on characters */
 #scene { filter:saturate(.85) contrast(1.08) sepia(.12); }
