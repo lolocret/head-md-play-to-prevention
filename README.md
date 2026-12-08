@@ -12,7 +12,7 @@ Echo is a choice-driven narrative game about cyberbullying, for ages 12–16, by
 - Playable prototype: [code](code/)
 
 ## Process
-- [2026-12-07: game loop diagram](process/2026-12-07/readme.md) (Echo World, locations, loop, 3 endings)
+- [2026-12-07: paper prototype and game loop diagram](process/2026-12-07/readme.md) (paper prototype photos, Echo World, locations, loop, 3 endings)
 - [2026-12-08: color palette](process/2026-12-08/readme.md)
 
 ![Echo game loop diagram](process/2026-12-07/game-loop-diagram.jpg)
