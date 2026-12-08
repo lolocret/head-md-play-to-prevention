@@ -10,7 +10,7 @@ const Scene = (() => {
     altaya: { name: { fr: "Altaya", en: "Altaya" }, sky: ["#1e2e48", "#0b1322"], glow: "#8980bf" },
   };
   // Characters: shown only when images/characters/<id>.png exists.
-  const CHARACTER_FILES = ["echo"];   // the pictures that exist in images/characters (add "kovasko", "clarisse", "student" when their pictures are added)
+  const CHARACTER_FILES = ["echo", "kovasko", "clarisse", "student"];   // the pictures that exist in images/characters (add "kovasko", "clarisse", "student" when their pictures are added)
   const CHARS = { echo: { n: "Echo" }, kovasko: { n: "Kovasko" }, clarisse: { n: "Clarisse" }, student: { n: "" } };
   // Where each scene happens and who is there (x, y = feet position in %).
   const BEATS = {   // x = middle of the feet, y = feet, both in % of the picture: the feet always stand on the floor of the place
