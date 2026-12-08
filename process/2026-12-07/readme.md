@@ -4,6 +4,11 @@ Diagram of Echo's core game loop, drawn after the paper prototype crash test ([b
 
 ![Echo game loop diagram](game-loop-diagram.jpg)
 
+## Crash test
+Testing the paper prototype with another group.
+
+![Crash test of the paper prototype](crash-test.jpg)
+
 ## Paper prototype
 Pencil drawings, one scene per frame: the story screen (a drawing and its caption), then the Nexus screen (the choices), and so on. The choice you pick is highlighted in green.
 
