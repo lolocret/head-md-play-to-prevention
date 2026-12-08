@@ -409,3 +409,10 @@ body.sel #gaugeBox { opacity:1 !important; }
 .feelChip { min-height:44px; padding:0 16px; border-radius:22px; border:0; background:var(--g-fill); box-shadow:var(--g-edge); color:#eef0fb; font:500 15px var(--font); }
 .feelChip.on { background:linear-gradient(180deg,#b4addf,#8980bf); color:#0b1322; box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 6px 16px rgba(137,128,191,.4); }
 .qIntro { font:400 14px/1.5 var(--font); color:#b9c4dd; padding:0 6px 8px; }
+
+/* ---------- les 4 visages : format naturel (presque carré), centrés, sans étirement ---------- */
+html.role-phone #choiceView.emojiMode #choiceList.emojis { grid-template-rows:none !important; grid-auto-rows:auto; align-content:center; flex:1; }
+html.role-phone #choiceView.emojiMode .choice.emoji { height:auto !important; min-height:0 !important; aspect-ratio:1 / 1.1; }
+/* la jauge occupe le haut de l'écran : on laisse la place à tous les écrans de choix */
+html.role-phone #choiceView { padding-top:calc(env(safe-area-inset-top) + 62px) !important; }
+html.role-phone #choiceView.emojiMode { padding-top:calc(env(safe-area-inset-top) + 62px) !important; }
