@@ -510,3 +510,14 @@ html.role-solo #thread, html.role-solo #list, html.role-solo #journalView { marg
 #scene .sprite { isolation:isolate; }
 #scene .sprite .hairFlower { z-index:-1; top:-6%; left:-8%; }
 #scene .sprite .fig-img { position:relative; z-index:1; }
+
+/* ---------- jauge recalée : une ligne fine collée sous la barre NEXUS (fleur + barre), le contenu commence juste en dessous ---------- */
+#gaugeBox { top:calc(env(safe-area-inset-top) + 48px) !important; padding:0 24px !important; }
+#gauge { height:32px !important; padding:0 !important; background:none !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; gap:10px !important; }
+.gflower, .gflower svg { width:30px !important; height:30px !important; }
+#gaugeBar { height:5px !important; }
+html.role-phone #choiceView, html.role-phone #choiceView.emojiMode { padding-top:calc(env(safe-area-inset-top) + 96px) !important; }
+html.role-phone #choiceView.emojiMode #choiceList.emojis { align-content:start !important; flex:none; gap:14px; }
+html.role-solo #thread, html.role-solo #list, html.role-solo #journalView { margin-top:44px; }
+html.role-phone #choiceView.emojiMode #choiceList.emojis { align-content:center !important; flex:1 !important; }
+html.role-phone #choiceView.emojiMode .choice.emoji { aspect-ratio:1 / 1.25; }
