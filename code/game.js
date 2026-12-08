@@ -225,7 +225,12 @@ function render() {
 }
 
 // The picture behind an introduction page: its own, or the one of the previous pages
-const introPicture = i => INTRO[i].image || (i > 0 ? introPicture(i - 1) : "");
+// Une dernière page d'introduction, pour un seul appareil : on explique à quoi sert Nexus (le texte de l'histoire, lui, n'est pas modifié)
+const NEXUS_PAGE = { title: { fr: "NEXUS, ta manette", en: "NEXUS, your controller" },
+  text: { fr: "Dans l’histoire, tu regardes et tu lis.\nQuand tu dois agir, Nexus s’ouvre : tous tes choix passent par là.\nRéponses, messages, réactions… ce que tu choisis change Echo, et sa fleur.",
+          en: "In the story, you watch and read.\nWhen you must act, Nexus opens: all your choices go through it.\nReplies, messages, reactions… what you choose changes Echo, and her flower." } };
+const INTRO_ALL = SOLO ? [...INTRO, NEXUS_PAGE] : INTRO;
+const introPicture = i => INTRO_ALL[i].image || (i > 0 ? introPicture(i - 1) : "");
 function showPicture(url) {
   $("introBg").style.backgroundImage = url ? `url(${Assets.url(url)})` : "";
   $("introBg").hidden = !url;
@@ -236,7 +241,7 @@ function renderScreen() {
   $("prompt").textContent = "";
   $("titleScreen").hidden = phase !== "title";
   if (phase === "title") { $("introBg").style.backgroundImage = `url(${Assets.url(TITLE.image)})`; $("introBg").hidden = false; }   // the title page shows the 2041 picture
-  else if (phase === "phone") showPicture(introPicture(INTRO.length - 1));                         // the last picture stays until the game starts
+  else if (phase === "phone") showPicture(introPicture(INTRO_ALL.length - 1));                         // the last picture stays until the game starts
   else if (phase !== "intro") $("introBg").hidden = true;
   document.body.classList.toggle("on-title", phase === "title");
   document.body.dataset.phase = phase;
@@ -300,17 +305,17 @@ function addButton(label, onClick) {
 }
 
 function renderIntro() {
-  const page = INTRO[introIndex];
+  const page = INTRO_ALL[introIndex];
   showPicture(introPicture(introIndex));   // a page without its own picture keeps the previous one
   $("title").textContent = L(page.title);
   $("body").textContent = L(page.text);
   addButton(french ? "Suivant" : "Next", () => {
     introIndex++;
-    if (introIndex >= INTRO.length) { phase = "phone"; HostLink.send(readyMsg()); }
+    if (introIndex >= INTRO_ALL.length) { phase = "phone"; HostLink.send(readyMsg()); }
     render();
   });
   const dots = document.createElement("div"); dots.className = "dots";   // where we are in the introduction
-  INTRO.forEach((_, i) => { const d = document.createElement("i"); if (i === introIndex) d.className = "on"; dots.appendChild(d); });
+  INTRO_ALL.forEach((_, i) => { const d = document.createElement("i"); if (i === introIndex) d.className = "on"; dots.appendChild(d); });
   $("choices").appendChild(dots);
   $("main").classList.remove("turn"); void $("main").offsetWidth; $("main").classList.add("turn");   // the text rises in at every page
 }
@@ -389,7 +394,7 @@ Scene.init($("scene"));   // nothing is drawn yet: the pictures load first (see 
 // Everything is loaded before the game starts: the pictures of the title, the introduction, the places, the characters and the messages
 (function loadEverything() {
   $("loaderText").textContent = french ? "Chargement…" : "Loading…";
-  const list = [TITLE.image, ...INTRO.map(p => p.image).filter(Boolean),
+  const list = [TITLE.image, ...INTRO_ALL.map(p => p.image).filter(Boolean),
     ...["couloir", "classe", "toit", "serre", "chambre", "altaya"].map(id => `images/${id}.png`),
     ...Scene.characterFiles.map(id => `images/characters/${id}.png`)];
   Object.values(NEXUS.beats).forEach(msgs => msgs.forEach(m => { if (m.image) list.push(m.image); }));

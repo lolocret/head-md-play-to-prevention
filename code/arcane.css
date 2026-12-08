@@ -449,3 +449,10 @@ html.role-solo #app { padding-bottom:calc(env(safe-area-inset-bottom) + 72px) !i
 /* la jauge s'efface quand une feuille ou un panneau s'ouvre par-dessus (elle ne doit jamais passer devant) */
 body:has(#sheet:not([hidden])) #gaugeBox, body:has(#memeMaker:not([hidden])) #gaugeBox { opacity:0 !important; pointer-events:none; }
 #sheet { z-index:80 !important; }
+
+/* petit point lumineux sur « Ouvrir Nexus » : un message est arrivé */
+#toChoose { position:fixed; }
+#toChoose.ping::after { content:""; position:absolute; top:10px; right:16px; width:12px; height:12px; border-radius:50%; background:#dee1f4; box-shadow:0 0 0 3px rgba(137,128,191,.55), 0 0 14px 4px rgba(222,225,244,.85); animation:pingDot 1.6s ease-in-out infinite; }
+@keyframes pingDot { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.35); opacity:.65; } }
+@media (prefers-reduced-motion: reduce) { #toChoose.ping::after { animation:none; } }
+#body { white-space:pre-line; }

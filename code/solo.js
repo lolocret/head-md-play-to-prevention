@@ -20,6 +20,7 @@
     const b = $("toChoose");
     b.textContent = isContinue(m) ? (fr() ? "Continuer" : "Continue") : label(m);
     b.hidden = false;
+    b.classList.toggle("ping", m.ui === "chat");   // un petit point lumineux : un nouveau message t’attend dans Nexus
   }
 
   PhoneLink.onMessage = m => {
@@ -43,7 +44,6 @@
     if (isContinue(m)) return PhoneLink.send({ type: "choose", token: m.token, index: 0 });
     open(true);
     deliver(m);
-    explain();
   };
 
   // Première ouverture de Nexus : on explique à quoi il sert (une seule fois par partie de navigateur)
