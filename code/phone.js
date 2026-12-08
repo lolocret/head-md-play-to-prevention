@@ -30,7 +30,7 @@ const TXT = {
   jNotif: { fr: "Une question pour toi", en: "A question for you" },
   entry: { fr: "Entrée", en: "Entry" },
   saved: { fr: "Enregistré", en: "Saved" },
-  tap: { fr: "Touche un message pour réagir.", en: "Tap a message to react." },
+  tap: { fr: "Touche le message pour réagir.", en: "Tap the message to react." },
   cancel: { fr: "Annuler", en: "Cancel" },
   hold: { fr: "Maintiens appuyé", en: "Press and hold" },
   writeBtn: { fr: "Écrire à Echo…", en: "Write to Echo…" },
@@ -467,6 +467,7 @@ const MSG_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" st
 
 // A notification at the top of the phone (only to look at). kind: "group", "msg" or "journal"
 function toast(title, body, kind, thread) {
+  if (SOLO) return;   // un seul appareil : Nexus s'ouvre directement sur la bonne conversation, plus de bannière de notification qu'on ne peut pas toucher
   const n = $("notif");
   n.classList.toggle("group", kind === "group");
   $("nIcon").innerHTML = kind === "group" ? GROUP_ICON : MSG_ICON;
