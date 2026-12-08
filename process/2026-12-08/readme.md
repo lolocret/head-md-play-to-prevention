@@ -16,13 +16,19 @@ Art direction for Echo ([brief](https://github.com/abstractmachine/head-md-play-
 
 Tone shifts through the story by changing how much lilac is on screen: lots of lilac when Echo is accepted, almost none when Echo is isolated or glitches. The cold blue-grey of the feed takes over the screen during the bullying.
 
-## Texture
+## Drawing
 
-**Arcane-style, hand-painted.** Like the series *Arcane*, the world is 3D-like in depth but painted by hand on top: visible brush strokes, rough gouache and oil textures, soft dirty gradients, and a grainy paper feel instead of clean vector fills.
+![Echo and Kovasko, sketch](echo-kovasko-sketch.jpg)
 
-- **Characters**: painted faces with rough, slightly angular brush strokes. Strong shapes, no outline or a broken ink line, and cheek / eye details like a painter's touch-ups.
-- **Backgrounds**: layered painted planes with a grain and scratched texture. Light is painted, not computed: glowing lilac against deep navy shadows, with halos around light sources.
-- **Echo**: the hologram is the only element with light. Its edges flicker and break up into brush-stroke fragments (a glitch that looks painted, not digital).
-- **Interface**: the News feed keeps the same grain so the phone feels part of the same painted world, but with flatter, colder blue-grey surfaces.
+The characters are drawn as fine, loose pencil lines, like the paper prototype above: Echo (right) and Kovasko (left, a ghost-like outline). Colour is kept for what matters: the lilac and warm skin tones appear only where two people touch.
 
-How it feels to touch this world: rough, grainy, slightly damp paint. Warm human imperfection, against the smooth, perfect surface of an AI world.
+In the game the lines glow lilac on a transparent background and fade at the feet, so they sit on the AI-generated scene like a hologram.
+
+## Interface
+
+- **Glass**: Apple-style fluid glass (blurred, translucent panels, thin light edges) for the Nexus bar, buttons, chat and journal.
+- **Type**: Chakra Petch for buttons, system font for reading text.
+- **Thoughts**: the story text is a thought cloud at the top of the screen: it is what Echo thinks.
+- **Gauge**: a flower and a thin bar under the Nexus bar, only on the choice screens.
+- **Petals**: Echo's hair is a flower of petals. The more she is harassed, the more petals wilt and fall, and they stay on the screen.
+- **Nexus**: introduced at the start as the player's controller. Every choice goes through it.
