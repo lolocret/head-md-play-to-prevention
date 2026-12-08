@@ -501,3 +501,8 @@ html.role-solo #thread, html.role-solo #list, html.role-solo #journalView { marg
 #loaderBar { height:3px !important; background:rgba(222,225,244,.14) !important; }
 #loaderBar i { background:linear-gradient(90deg,#8daebd,#8980bf) !important; }
 #loaderText { font:500 11px var(--font-ui) !important; }
+
+/* ---------- boutons : police système (SF Pro), nette ; la police « techno » reste pour les titres seulement ---------- */
+:root { --font-ui:var(--font); }
+button, .choice, .chip, #playBtn, #toChoose, #answer, #choices button, #ignoreBtn, .ni-ok, #sheetBtns button, #sheetClose { font-family:var(--font) !important; letter-spacing:0 !important; text-transform:none !important; font-weight:600; }
+#playBtn, #toChoose, #choices button, #answer { font-size:17px !important; }
