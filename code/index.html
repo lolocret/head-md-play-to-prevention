@@ -197,7 +197,7 @@
       ? ["story.js", "assets.js", "flower.js", "petals.js", "avatar.js", "cropper.js", "lib/peerjs.min.js", "link.js", "phone.js"]
       : ["story.js", "assets.js", "flower.js", "petals.js", "avatar.js", "cropper.js", "lib/qrcode.min.js", "lib/peerjs.min.js", "link.js", "nexus.js", "paint.js", "scene.js", "game.js"];
     function Link_role() { return document.documentElement.classList.contains("role-phone") ? "phone" : "host"; }
-    const V = "20261208s";   // change it when publishing: browsers then fetch the new files
+    const V = "20261208t";   // change it when publishing: browsers then fetch the new files
     files.forEach(f => document.write('<script src="' + f + '?v=' + V + '"><\/script>'));
   </script>
 </body>

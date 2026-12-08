@@ -58,7 +58,7 @@ const TXT = {
 const T = k => TXT[k][french ? "fr" : "en"];
 const pick = m => (french ? m.fr : m.en);
 const clock = () => new Date().toLocaleTimeString(french ? "fr-CH" : "en-GB", { hour: "2-digit", minute: "2-digit" });
-const COLORS = ["#ff7aa8", "#ffb86b", "#7dffb2", "#4df0ff", "#a78bff", "#ff4fc3"];
+const COLORS = ["#8980bf", "#4c5b92", "#8daebd", "#a69fd6", "#6f93a3", "#b9b2e6"];   // couleurs des avatars : uniquement la palette
 const colorOf = s => COLORS[[...String(s)].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 
 function paintStatic() {
