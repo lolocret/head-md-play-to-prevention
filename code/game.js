@@ -58,7 +58,7 @@ Scene.onEnter = () => { syncPhone(); maybeStartBeat(); };
 // The story takes the player to the next scene, wherever it happens
 function next() {
   Nexus.reset();                 // the messages of the scene that just ended do not arrive in the next one
-  Link.send({ type: "clearnotif" });
+  HostLink.send({ type: "clearnotif" });
   beatIndex = nextAvailable(beatIndex + 1);
   if (beatIndex >= STORY.beats.length) { finished = true; phase = "ending"; render(); return; }
   phase = "world";
@@ -179,14 +179,14 @@ function syncPhone() {
   const sig = JSON.stringify(s);
   if (sig === sentSig) return;
   sentSig = sig;
-  Link.send({ type: "state", ...s });
+  HostLink.send({ type: "state", ...s });
 }
 
 // The phone answered
 const shared = [];   // the answers the players sent anonymously to the class (no name, no photo)
-Link.onMessage = m => {
+HostLink.onMessage = m => {
   if (m.type === "answer") { if (m.text && !shared.some(x => x.id === m.id && x.text === m.text)) shared.unshift({ id: m.id, q: String(m.q || "").slice(0, 160), text: String(m.text).slice(0, 400) }); if (phase === "ending") renderEnding(); return; }
-  if (m.type === "open") { if (phase === "phone") { player.name = String(m.name || "").slice(0, 20).trim(); Link.send(profileMsg()); sentSig = null; restart(); } return; }   // the player opened Nexus on the phone: the story starts
+  if (m.type === "open") { if (phase === "phone") { player.name = String(m.name || "").slice(0, 20).trim(); HostLink.send(profileMsg()); sentSig = null; restart(); } return; }   // the player opened Nexus on the phone: the story starts
   if (m.type !== "choose" || !pending || m.token !== pending.token) return;
   const p = pending; pending = null;
   if (p.kind === "choice") { const c = p.choices[m.index]; if (c) choose(c, typeof m.text === "string" ? m.text.slice(0, 120).trim() : "", m.index, m.stance === "support" || m.stance === "mock" ? m.stance : ""); }
@@ -195,22 +195,22 @@ Link.onMessage = m => {
 };
 
 // The phone connects (or comes back): it gets everything again
-Link.onPeer = ok => {
+HostLink.onPeer = ok => {
   document.body.classList.toggle("no-phone", !ok);
   renderLink();
   if (!ok) return;
-  if (phase === "phone") Link.send(readyMsg()); else if (player.name) Link.send(profileMsg());
+  if (phase === "phone") HostLink.send(readyMsg()); else if (player.name) HostLink.send(profileMsg());
   sentSig = null; updateJournal.sig = null;
   syncPhone(); updateJournal();
 };
 function renderLink() {
   const inGame = phase !== "title" && phase !== "intro" && phase !== "phone";
-  $("linkBanner").hidden = Link.connected || !inGame;
+  $("linkBanner").hidden = HostLink.connected || !inGame;
   $("linkBanner").textContent = french ? "Le téléphone s’est déconnecté. Rouvre la page sur le téléphone (ou rescanne le QR code)." : "The phone disconnected. Reopen the page on the phone (or scan the QR code again).";
   $("qrBox").hidden = phase !== "phone" || !(qrShown || noServer);   // the QR code is shown when the player is asked to take the phone
   if (noServer) return;
-  $("qrText").textContent = Link.connected ? (french ? "Téléphone connecté ✓" : "Phone connected ✓") : (french ? "Scanne ce QR code avec ton téléphone." : "Scan this QR code with your phone.");
-  $("qr").classList.toggle("ok", Link.connected);
+  $("qrText").textContent = HostLink.connected ? (french ? "Téléphone connecté ✓" : "Phone connected ✓") : (french ? "Scanne ce QR code avec ton téléphone." : "Scan this QR code with your phone.");
+  $("qr").classList.toggle("ok", HostLink.connected);
 }
 let qrShown = false, noServer = false;
 
@@ -236,6 +236,7 @@ function renderScreen() {
   else if (phase === "phone") showPicture(introPicture(INTRO.length - 1));                         // the last picture stays until the game starts
   else if (phase !== "intro") $("introBg").hidden = true;
   document.body.classList.toggle("on-title", phase === "title");
+  document.body.dataset.phase = phase;
   if (phase === "title") renderTitle();
   renderLink();
   Scene.unlocked.altaya = state.bond >= STORY.bondToUnlock;
@@ -245,7 +246,7 @@ function renderScreen() {
   Scene.refresh();
   const inGame = phase === "world" || phase === "dialog" || phase === "ending";
   document.body.classList.toggle("pre-game", !inGame);   // before the game starts, no place is shown behind the pages
-  $("main").hidden = phase !== "intro" && phase !== "phone";   // the pages before the game
+  $("main").hidden = phase !== "intro" && (phase !== "phone" || SOLO);   // the pages before the game
   $("main").classList.toggle("phoneStep", phase === "phone");   // the "take your phone" page: QR code on the left, text on the right
   $("screenText").hidden = !inGame;                                                 // in the game: the story line, at the bottom of the screen
   $("storyLine").textContent = "";
@@ -298,7 +299,7 @@ function renderIntro() {
   $("body").textContent = L(page.text);
   addButton(french ? "Suivant" : "Next", () => {
     introIndex++;
-    if (introIndex >= INTRO.length) { phase = "phone"; Link.send(readyMsg()); }
+    if (introIndex >= INTRO.length) { phase = "phone"; HostLink.send(readyMsg()); }
     render();
   });
   const dots = document.createElement("div"); dots.className = "dots";   // where we are in the introduction
@@ -361,7 +362,7 @@ function updateJournal() {
   const sig = entries.length + "|" + french;
   if (sig !== updateJournal.sig) {
     updateJournal.sig = sig;
-    Link.send({ type: "journal", entries: entries.map(t => ({ fr: fill(t.fr), en: fill(t.en) })) });
+    HostLink.send({ type: "journal", entries: entries.map(t => ({ fr: fill(t.fr), en: fill(t.en) })) });
   }
 }
 
@@ -385,7 +386,8 @@ Scene.init($("scene"));   // nothing is drawn yet: the pictures load first (see 
     ...["couloir", "classe", "toit", "serre", "chambre", "altaya"].map(id => `images/${id}.png`),
     ...Scene.characterFiles.map(id => `images/characters/${id}.png`)];
   Object.values(NEXUS.beats).forEach(msgs => msgs.forEach(m => { if (m.image) list.push(m.image); }));
-  Link.start().then(info => {      // opens the room: the phone joins with the QR code
+  HostLink.start().then(info => {      // opens the room: the phone joins with the QR code
+    if (SOLO) return;
     if (!info) { noServer = true; $("qr").hidden = true; $("qrBox").hidden = false; $("qrText").textContent = french ? "Il faut le serveur : lance « npm start » (dossier server), puis ouvre http://localhost:3000." : "The server is needed: run “npm start” (server folder), then open http://localhost:3000."; return; }
     qrShown = true;
     $("qr").innerHTML = "";

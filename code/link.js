@@ -117,3 +117,16 @@ const Link = (() => {
   };
   return api;
 })();
+
+// ONE DEVICE (default): the story and the phone screens live in the same page, so the two ends talk in-process.
+// ?duo=1 (computer + phone with a QR code) or ?room=ABCD (the phone) keep the old two-device mode.
+const SOLO = !new URLSearchParams(location.search).get("room") && !new URLSearchParams(location.search).get("duo");
+const [HostLink, PhoneLink] = (() => {
+  if (!SOLO) return [Link, Link];
+  const mk = () => ({ role: "solo", connected: true, room: null, onPeer: () => {}, onMessage: () => {}, start: async () => null });
+  const a = mk(), b = mk();
+  const clone = m => JSON.parse(JSON.stringify(m));
+  a.send = m => { const c = clone(m); setTimeout(() => b.onMessage(c), 0); };
+  b.send = m => { const c = clone(m); setTimeout(() => a.onMessage(c), 0); };
+  return [a, b];
+})();

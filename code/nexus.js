@@ -115,7 +115,7 @@ const shown = m => !m.if || typeof state === "undefined" || !(state.bond < m.if.
 
 const Nexus = (() => {
   let timers = [];
-  const send = (m, quiet) => Link.send({ type: "msg", thread: m.t, threadName: NEXUS.threads[m.t], from: m.from, fr: fill(m.fr), en: fill(m.en), image: m.image, key: m.key,
+  const send = (m, quiet) => HostLink.send({ type: "msg", thread: m.t, threadName: NEXUS.threads[m.t], from: m.from, fr: fill(m.fr), en: fill(m.en), image: m.image, key: m.key,
     quiet: !!quiet && m.from !== null && !m.feel, feel: m.feel || (m.from ? undefined : "group") });   // a system line (added / removed) is a group notification
   return {
     reset() { timers.forEach(clearTimeout); timers = []; },
@@ -129,14 +129,14 @@ const Nexus = (() => {
         timers.push(setTimeout(() => send(m, !live && i > 0), live ? m.at * LIVE : m.at * PACE));
       });
       const p = NEXUS.prompts[id];
-      if (p) timers.push(setTimeout(() => Link.send({ type: "prompt", id, fr: fill(p.fr), en: fill(p.en) }), p.at * PACE));
+      if (p) timers.push(setTimeout(() => HostLink.send({ type: "prompt", id, fr: fill(p.fr), en: fill(p.en) }), p.at * PACE));
     },
     // When the player has seen every message of a scene played in a conversation (the options appear then)
     readyAt(id) { return Math.max(0, ...(NEXUS.beats[id] || []).filter(shown).map(m => m.at)) * LIVE + 2500; },
     // The player acted in the conversation `thread`: the others react (the same people, in the same place), then how long to stay
     after(id, key, thread) {
       const list = (NEXUS.after[id] && (NEXUS.after[id][key] || NEXUS.after[id][String(key).split(":")[0]])) || [];
-      list.forEach(m => timers.push(setTimeout(() => Link.send({ type: "msg", thread, threadName: NEXUS.threads[thread], from: m.from, fr: fill(m.fr), en: fill(m.en), quiet: !!m.quiet, feel: m.from ? undefined : "normal" }), m.at * LIVE)));
+      list.forEach(m => timers.push(setTimeout(() => HostLink.send({ type: "msg", thread, threadName: NEXUS.threads[thread], from: m.from, fr: fill(m.fr), en: fill(m.en), quiet: !!m.quiet, feel: m.from ? undefined : "normal" }), m.at * LIVE)));
       return 3500 + Math.max(0, ...list.map(m => m.at)) * LIVE;
     },
   };

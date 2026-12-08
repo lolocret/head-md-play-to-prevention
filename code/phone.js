@@ -101,7 +101,7 @@ function receive(m) {
   else if (m.type === "prompt") onPrompt(m);
   else if (m.type === "state") onState(m);
 }
-const send = m => Link.send(m);
+const send = m => PhoneLink.send(m);
 
 function startCall() {
   $("app").classList.remove("on-gate");   // the small NEXUS bar appears once the welcome screen is gone
@@ -723,8 +723,8 @@ $("adjustBtn").onclick = async () => { if (me.source) { await frame(me.source, m
 
 paintStatic();
 
-Link.onMessage = receive;
-Link.onPeer = ok => { document.body.classList.toggle("no-screen", !ok); };
+PhoneLink.onMessage = receive;
+PhoneLink.onPeer = ok => { document.body.classList.toggle("no-screen", !ok); };
 Assets.preload([...MEME_BGS, "images/characters/echo.png"]);
 return { receive };
 })();

@@ -293,8 +293,8 @@ body.ended #choiceView { max-height:94dvh; }
 .endCard.end-harass .en-flowers { opacity:.55; }
 
 /* ---------- two pages: the computer is the screen, the phone is the remote ---------- */
-html.role-phone #stage, html.role-phone #gaugeBox, html.role-phone #titleScreen, html.role-phone #introBg, html.role-phone #main,
-html.role-phone #loader, html.role-phone #screenText, html.role-phone #linkBanner { display:none !important; }
+html.role-phone:not(.role-solo) #stage, html.role-phone:not(.role-solo) #gaugeBox, html.role-phone:not(.role-solo) #titleScreen, html.role-phone:not(.role-solo) #introBg, html.role-phone:not(.role-solo) #main,
+html.role-phone:not(.role-solo) #loader, html.role-phone:not(.role-solo) #screenText, html.role-phone:not(.role-solo) #linkBanner { display:none !important; }
 html.role-screen #app { display:none !important; }
 
 
@@ -596,3 +596,13 @@ html.role-phone #choiceView.emojiMode .laughBtn, html.role-phone #choiceView.emo
 html .choice.emoji { position:relative; overflow:hidden; padding:0; }
 html .choice.emoji img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
 #sheetBtns button.emojiReact img { height:44px; width:auto; max-width:100%; border-radius:8px; pointer-events:none; }
+
+/* ---------- ONE DEVICE: story screen <-> selection screen ---------- */
+html.role-solo #linkBanner { display:none !important; }
+html.role-solo body:not(.sel) #app { display:none !important; }
+html.role-solo #app.on-gate { z-index:8; }
+#toChoose { position:fixed; z-index:7; left:50%; transform:translateX(-50%); bottom:calc(26px + env(safe-area-inset-bottom)); min-width:220px; min-height:54px; font-size:18px; letter-spacing:.08em; animation:rise .5s ease both; }
+#toChoose:active { transform:translateX(-50%) translateY(2px) scale(.98); }
+html.role-solo #screenText { padding-bottom:calc(110px + env(safe-area-inset-bottom)); }
+html.role-solo body.ended #screenText { padding-bottom:calc(110px + env(safe-area-inset-bottom)); }
+html.role-solo body.sel #app:not(.on-gate) { background:radial-gradient(520px 420px at 15% 0, rgba(128,122,184,.28), transparent 70%), var(--bg); }
