@@ -485,3 +485,12 @@ html.role-solo #thread, html.role-solo #list, html.role-solo #journalView { marg
 html.role-phone #choiceView, html.role-phone #choiceView.emojiMode { padding-top:calc(env(safe-area-inset-top) + 124px) !important; }
 html.role-solo #thread, html.role-solo #list, html.role-solo #journalView { margin-top:76px; }
 #scene .sprite .hairFlower { left:54%; top:4%; width:30%; }
+
+/* ---------- les cheveux d'Echo SONT des pétales : un anneau de pétales derrière sa tête, qui se referme, se penche et perd ses pétales ---------- */
+#scene .sprite .hairFlower { left:5%; top:-16%; width:90%; transform:none; z-index:-1; filter:drop-shadow(0 0 10px rgba(166,159,214,.7)); }
+.hairFlower .pet { fill:rgba(137,128,191,.28) !important; stroke:rgba(222,225,244,.75); stroke-width:.8; }
+.hairFlower .pet.in, .hairFlower .core, .hairFlower .halo { display:none; }
+/* taille des personnages : la hauteur de l'image décide (28 % de la scène) ; le conteneur a exactement la largeur de l'image (rapport 875/1400) pour rester centré */
+#scene .fig-img { height:28cqh !important; }
+#scene .sprite { width:17.5cqh !important; }
+#scene .sprite .hairFlower { left:0; top:-4%; width:100%; }
