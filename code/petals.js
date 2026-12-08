@@ -11,7 +11,7 @@ const Petals = (() => {
 
   // d'où partent les pétales : la fleur visible (en haut à gauche dans l'histoire, en haut à droite dans Nexus)
   function origin(lr) {
-    const el = document.body.classList.contains("sel") ? document.getElementById("bloom") : document.getElementById("gFlowerOpen");
+    const el = document.getElementById("gFlowerOpen");
     const r = el && el.getBoundingClientRect();
     if (r && r.width) return { x: r.left + r.width / 2 - lr.left, y: r.top + r.height / 2 - lr.top };
     return { x: lr.width - 40, y: 40 };

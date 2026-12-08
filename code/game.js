@@ -355,7 +355,7 @@ function updateGauge() {
   const color = `hsl(${130 * v}, 75%, 50%)`;
   $("gaugeFill").style.width = (v * 100) + "%";
   $("gaugeFill").style.background = color;
-  $("gFlowerOpen").innerHTML = Flower.svg(bloomValue(), 40, goneCount());   // one flower that evolves: it blooms with the bond, droops with the hurt
+  Flower.render($("gFlowerOpen"), bloomValue(), 40, goneCount());   // one flower that evolves: it blooms with the bond, droops with the hurt
 }
 
 // The journal lives on the phone: one entry per scene (what you did and how it felt)

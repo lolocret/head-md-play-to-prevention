@@ -119,7 +119,7 @@ function onState(m) {
   const wasChat = game.ui === "chat";
   const isNew = m.mode === "choose" && (game.mode !== "choose" || game.token !== m.token);
   game = m;
-  $("bloom").innerHTML = Flower.svg(m.bloom === undefined ? 1 : m.bloom, 34, m.gone || 0);
+  Flower.render($("bloom"), m.bloom === undefined ? 1 : m.bloom, 34, m.gone || 0);
   if (m.ui === "chat") {
     chat = { token: m.token, ready: m.ready, answered: m.answered, choices: m.choices || [] };
     if (!threads[m.thread]) threads[m.thread] = { name: m.threadName, msgs: [], unread: 0 };
