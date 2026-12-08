@@ -62,3 +62,16 @@ button:active { transform:translateY(2px) scale(.98); box-shadow:0 1px 0 rgba(8,
 .stArea[data-zone="0"] .jg[data-k="0"], .stArea[data-zone="1"] .jg[data-k="1"], .stArea[data-zone="2"] .jg[data-k="2"] { border-top-color:var(--hi); border-top-style:solid; }
 .stArea[data-zone="0"] .sz[data-k="0"], .stArea[data-zone="1"] .sz[data-k="1"], .stArea[data-zone="2"] .sz[data-k="2"] { color:#fff; text-shadow:0 0 14px var(--hi); }
 .joyHint { position:absolute; left:0; right:0; bottom:8px; text-align:center; font:16px/1.2 var(--hand); color:rgba(222,225,244,.7); pointer-events:none; }
+
+/* ---------- SUR ORDINATEUR : le jeu garde un format de téléphone, centré dans la fenêtre ----------
+   Réglages : la largeur du cadre (--frame-w), sa hauteur max (--frame-h) et la marge autour (--frame-gap).
+   Le « transform » sur body fait que tous les éléments fixes du jeu se calent sur le cadre et non sur la fenêtre. */
+@media (min-width: 700px) and (hover: hover) {
+  html.role-solo { --frame-w:420px; --frame-h:900px; --frame-gap:24px; height:100%; overflow:hidden;
+    background:radial-gradient(900px 600px at 15% 10%, rgba(137,128,191,.35), transparent 60%), radial-gradient(900px 700px at 90% 95%, rgba(76,91,146,.45), transparent 60%), #0a1020; }
+  html.role-solo body { transform:translateZ(0); position:relative; overflow:hidden;
+    width:min(var(--frame-w), calc((100dvh - var(--frame-gap) * 2) * .5));
+    height:min(var(--frame-h), calc(100dvh - var(--frame-gap) * 2));
+    margin:var(--frame-gap) auto; border-radius:42px;
+    box-shadow:0 0 0 2px rgba(222,225,244,.18), 0 0 0 10px #0d1424, 0 0 0 11px rgba(222,225,244,.14), 0 40px 90px rgba(0,0,0,.65); }
+}
