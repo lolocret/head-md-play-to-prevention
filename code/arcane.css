@@ -306,3 +306,9 @@ html #ignoreBtn, #ignoreBtn { display:block; width:100%; margin:10px 0 0; min-he
 .bubble.tappable { box-shadow:0 0 0 2px #8980bf !important; background:rgba(137,128,191,.26) !important; }
 html #sheetClose { border:0; background:none; box-shadow:none; }
 .threadbar { margin-top:12px; }
+
+/* ---------- PÉTALES qui tombent (petals.js) : par-dessus tout, ils ne bloquent jamais les doigts ---------- */
+#petals { position:fixed; inset:0; z-index:9990; pointer-events:none; overflow:hidden; }
+#petals .petal { position:absolute; left:0; top:0; will-change:transform; filter:drop-shadow(0 2px 3px rgba(8,14,28,.5)); }
+#toChoose { bottom:calc(30px + env(safe-area-inset-bottom)); }
+#screenText { padding-bottom:calc(104px + env(safe-area-inset-bottom)); }

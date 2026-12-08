@@ -25,6 +25,7 @@ function nextAvailable(i) { while (i < STORY.beats.length && !available(STORY.be
 
 function restart() {
   state = newState();
+  Petals.clear();
   lastSnap = null;
   Nexus.reset();
   beatIndex = nextAvailable(0);
@@ -70,6 +71,8 @@ function next() {
 
 // How open Echo's flowers are: 1 = fine, 0 = closed (the worse Echo feels, the more they close)
 // How open Echo's flower is: it grows with the bond (the closer we are, the more it blooms) and closes with the hurt
+// Nombre de pétales tombés : 0 sans harcèlement, 6 au pire (petals.js les fait tomber à l'écran)
+const goneCount = () => Math.min(6, Math.round(Math.min(1, state.harass / Math.max(1, STORY.harassStage3)) * 6));
 const bloomValue = () => Math.max(0, Math.min(1, 0.4 + 0.6 * Math.min(1, Math.max(0, state.bond) / STORY.bondToUnlock) - 0.7 * Math.min(1, state.harass / Math.max(1, STORY.harassStage3))));
 
 // 0 stable, 1 bugs, 2 crises, 3 Echo short-circuits
@@ -175,7 +178,7 @@ function phoneState() {
 
 function syncPhone() {
   const s = phoneState();
-  s.bloom = +bloomValue().toFixed(2);          // the phone shows Echo's flowers too
+  s.bloom = +bloomValue().toFixed(2); s.gone = goneCount();          // the phone shows Echo's flowers too
   const sig = JSON.stringify(s);
   if (sig === sentSig) return;
   sentSig = sig;
@@ -256,6 +259,7 @@ function renderScreen() {
   // Ambiance : --mood va de 0 (Echo isolé·e, harcelé·e) à 1 (Echo accepté·e). arcane.css s'en sert pour doser le lilas et le bleu-gris à l'écran.
   document.body.style.setProperty("--mood", bloomValue().toFixed(2));
   document.body.dataset.stage = stage();
+  Petals.set(phase === "title" || phase === "intro" || phase === "phone" ? 0 : goneCount());   // les pétales tombent avec le harcèlement
 
   if (phase === "title") return;
   if (phase === "intro") return renderIntro();
@@ -351,7 +355,7 @@ function updateGauge() {
   const color = `hsl(${130 * v}, 75%, 50%)`;
   $("gaugeFill").style.width = (v * 100) + "%";
   $("gaugeFill").style.background = color;
-  $("gFlowerOpen").innerHTML = Flower.svg(bloomValue(), 40);   // one flower that evolves: it blooms with the bond, droops with the hurt
+  $("gFlowerOpen").innerHTML = Flower.svg(bloomValue(), 40, goneCount());   // one flower that evolves: it blooms with the bond, droops with the hurt
 }
 
 // The journal lives on the phone: one entry per scene (what you did and how it felt)
