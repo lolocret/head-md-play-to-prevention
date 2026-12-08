@@ -1,0 +1,28 @@
+<!doctype html><body style="margin:0;background:transparent"><canvas id="c"></canvas><script>
+const P=new URLSearchParams(location.search);
+const src=P.get("src"), [x,y,w,h]=P.get("r").split(",").map(Number), col=P.get("col")||"#b9d4e2", scale=+P.get("s")||2;
+const img=new Image(); img.onload=()=>{
+ const OW=875, OH=1400, c=document.getElementById("c"); c.width=OW; c.height=OH; const g=c.getContext("2d");
+ const t=document.createElement("canvas"); t.width=w; t.height=h; const tg=t.getContext("2d"); let S=img; const rot=+P.get("rot")||0; if(rot){ const r=document.createElement("canvas"); const sw=rot%180? img.height:img.width, sh=rot%180? img.width:img.height; r.width=sw; r.height=sh; const rg=r.getContext("2d"); rg.translate(sw/2,sh/2); rg.rotate(rot*Math.PI/180); rg.drawImage(img,-img.width/2,-img.height/2); S=r; }
+ if(P.get("whole")){ c.width=S.width/4; c.height=S.height/4; g.drawImage(S,0,0,c.width,c.height); return; }
+ tg.drawImage(S,x,y,w,h,0,0,w,h);
+ const d=tg.getImageData(0,0,w,h), px=d.data;
+ const bl=document.createElement("canvas"); bl.width=w; bl.height=h; const bg=bl.getContext("2d"); bg.filter="blur(14px)"; bg.drawImage(t,0,0); const b=bg.getImageData(0,0,w,h).data;
+ const rgb=col.match(/\w\w/g).map(v=>parseInt(v,16));
+ for(let i=0;i<px.length;i+=4){ const l=(px[i]+px[i+1]+px[i+2])/3, lb=(b[i]+b[i+1]+b[i+2])/3; let a=Math.max(0,Math.min(1,(lb-l-10)/45)); px[i]=rgb[0];px[i+1]=rgb[1];px[i+2]=rgb[2];px[i+3]=Math.round(a*255); }
+ tg.putImageData(d,0,0);
+ const W=w*scale, H=h*scale, ox=Math.round((OW-W)/2)+(+P.get("dx")||0), oy=+P.get("dy")||0;
+ // corps plein : un flou large des traits, très opaque, en bleu nuit (le personnage n'est pas transparent)
+ const fill=document.createElement("canvas"); fill.width=OW; fill.height=OH; const fg=fill.getContext("2d");
+ fg.filter="blur(26px) brightness(0)"; fg.drawImage(t,ox,oy,W,H); fg.filter="none"; fg.globalCompositeOperation="source-in";
+ for(let k=0;k<3;k++){ fg.globalCompositeOperation="source-over"; fg.drawImage(fill,0,0); }
+ g.globalAlpha=.0; g.globalAlpha=1;
+ g.save(); g.filter="blur(0px)"; g.fillStyle="#16233a";
+ const m=document.createElement("canvas"); m.width=OW; m.height=OH; const mg=m.getContext("2d"); mg.drawImage(fill,0,0); mg.globalCompositeOperation="source-in"; mg.fillStyle=P.get("body")||"#24335a"; mg.fillRect(0,0,OW,OH);
+ g.globalAlpha=.92; g.drawImage(m,0,0); g.restore(); g.globalAlpha=1;
+ g.imageSmoothingQuality="high"; g.shadowColor="rgba(137,128,191,.9)"; g.shadowBlur=14; g.drawImage(t,ox,oy,W,H); g.shadowBlur=0; g.drawImage(t,ox,oy,W,H);
+ // fondu vers le bas (buste) : le personnage disparaît doucement, comme un hologramme
+ const f0=+P.get("f0")||850, f1=+P.get("f1")||1150; g.globalCompositeOperation="destination-out";
+ const gr=g.createLinearGradient(0,f0,0,f1); gr.addColorStop(0,"rgba(0,0,0,0)"); gr.addColorStop(1,"rgba(0,0,0,1)"); g.fillStyle=gr; g.fillRect(0,f0,OW,OH-f0);
+}; img.src=src;
+</script>
