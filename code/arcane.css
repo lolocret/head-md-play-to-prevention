@@ -502,3 +502,11 @@ html.role-solo #thread, html.role-solo #list, html.role-solo #journalView { marg
 #loaderBar i { background:linear-gradient(90deg,#8daebd,#8980bf) !important; }
 #loaderText { font:500 11px var(--font-ui) !important; }
 
+
+/* pétales d'Echo COMPLETS et remplis : deux couronnes de pétales pleins (dégradé lilas) autour de sa tête */
+.hairFlower .pet { fill:var(--pc) !important; fill-opacity:.82; stroke:rgba(222,225,244,.85); stroke-width:.7; }
+.hairFlower .pet.in { display:block !important; fill:var(--pc2) !important; fill-opacity:.7; stroke:none; }
+#scene .sprite .hairFlower { left:-8%; top:-18%; width:116%; filter:drop-shadow(0 0 12px rgba(166,159,214,.75)); }
+#scene .sprite { isolation:isolate; }
+#scene .sprite .hairFlower { z-index:-1; top:-6%; left:-8%; }
+#scene .sprite .fig-img { position:relative; z-index:1; }
