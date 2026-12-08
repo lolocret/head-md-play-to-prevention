@@ -69,7 +69,7 @@ const Scene = (() => {
     el.style.background = `radial-gradient(circle at 50% 30%, ${p.glow}33, transparent 60%), linear-gradient(${p.sky[0]}, ${p.sky[1]})`;
     el.innerHTML = "";
     const token = api.current;
-    loadBackground(api.current, url => { if (url) Paint.get(url, u => { if (token === api.current && u) el.style.background = api.current === "hello" ? `url(${u}) center/contain no-repeat, linear-gradient(#374771 50%, #1e2e48 50%)` : `url(${u}) center/cover`;   // le dessin de la scène 2 est montré en entier }, el.clientWidth / el.clientHeight); });   // l'image d'abord, puis sa version peinte (paint.js)
+    loadBackground(api.current, url => { if (url) Paint.get(url, u => { if (token === api.current && u) el.style.background = `url(${u}) center/cover`; }, el.clientWidth / el.clientHeight); });   // l'image d'abord, puis sa version peinte (paint.js)
     const name = document.createElement("div"); name.className = "place-name";
     name.textContent = api.french ? p.name.fr : p.name.en; el.appendChild(name);
     const here = BEATS[api.beatId];
