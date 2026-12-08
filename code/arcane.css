@@ -432,3 +432,14 @@ body:not(.ended) #screenText #storyLine::after { width:11px; height:11px; left:c
 html.role-solo #app { padding-bottom:calc(env(safe-area-inset-bottom) + 72px) !important; }
 @media (prefers-reduced-motion: no-preference) { body:not(.ended) #screenText #storyLine { animation:thoughtIn .7s var(--spring) both; } }
 @keyframes thoughtIn { from { opacity:0; transform:translateY(-14px) scale(.92); } to { opacity:1; transform:none; } }
+
+/* ---------- explication de Nexus (première ouverture) ---------- */
+#nexusIntro { position:fixed; inset:0; z-index:9995; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(6,10,22,.72); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); animation:fadeIn .4s ease both; }
+#nexusIntro.out { opacity:0; transition:opacity .35s; pointer-events:none; }
+.ni-card { width:100%; max-width:340px; text-align:center; padding:28px 24px 24px; border-radius:32px; background:linear-gradient(180deg, rgba(60,72,120,.55), rgba(20,30,52,.85)); box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 24px 60px rgba(0,0,0,.5); animation:sheetIn .6s var(--spring) both; }
+.ni-logo { font:700 14px var(--font-display); letter-spacing:.5em; padding-left:.5em; color:#b9b2e6; }
+.ni-sub { font:600 26px/1.1 var(--font-display); color:#fff; margin:10px 0 16px; letter-spacing:.02em; }
+.ni-pad { width:96px; height:96px; margin:0 auto 14px; display:block; filter:drop-shadow(0 0 16px rgba(137,128,191,.55)); }
+.ni-line { font:400 16px/1.45 var(--font); color:#dfe4f4; margin:0 0 10px; }
+.ni-line b { color:#fff; font-weight:700; }
+.ni-ok { margin-top:12px; width:100%; min-height:56px; border:0; border-radius:28px; background:linear-gradient(180deg,#b4addf,#8980bf); color:#0b1322; font:600 17px var(--font-ui); letter-spacing:.04em; box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 10px 26px rgba(137,128,191,.4); }

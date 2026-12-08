@@ -43,5 +43,25 @@
     if (isContinue(m)) return PhoneLink.send({ type: "choose", token: m.token, index: 0 });
     open(true);
     deliver(m);
+    explain();
   };
+
+  // Première ouverture de Nexus : on explique à quoi il sert (une seule fois par partie de navigateur)
+  function explain() {
+    if (sessionStorage.getItem("nexusExplained")) return;
+    sessionStorage.setItem("nexusExplained", "1");
+    const T = fr() ? {
+      sub: "Ta manette",
+      l: ["Dans l’histoire, tu regardes et tu lis.", "Quand tu dois agir, Nexus s’ouvre : <b>tous tes choix passent par ici</b>.", "Réponses, messages, réactions… ce que tu choisis change Echo, et sa fleur."],
+      ok: "Compris" } : {
+      sub: "Your controller",
+      l: ["In the story, you watch and read.", "When you must act, Nexus opens: <b>all your choices go through here</b>.", "Replies, messages, reactions… what you choose changes Echo, and her flower."],
+      ok: "Got it" };
+    const o = document.createElement("div"); o.id = "nexusIntro";
+    o.innerHTML = `<div class="ni-card"><div class="ni-logo">NEXUS</div><p class="ni-sub">${T.sub}</p>
+      <svg class="ni-pad" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#8980bf" stroke-opacity=".5" stroke-width="2"/><circle cx="60" cy="60" r="20" fill="url(#niG)"/><defs><radialGradient id="niG" cx="35%" cy="30%"><stop offset="0" stop-color="#dee1f4"/><stop offset="1" stop-color="#8980bf"/></radialGradient></defs><path d="M60 14l7 10H53zM60 106l7-10H53zM14 60l10-7v14zM106 60l-10-7v14z" fill="#8daebd"/></svg>
+      ${T.l.map(x => `<p class="ni-line">${x}</p>`).join("")}<button class="ni-ok" type="button">${T.ok}</button></div>`;
+    o.querySelector(".ni-ok").onclick = () => { o.classList.add("out"); setTimeout(() => o.remove(), 400); };
+    document.body.appendChild(o);
+  }
 })();
