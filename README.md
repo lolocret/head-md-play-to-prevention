@@ -11,7 +11,10 @@ Echo is a choice-driven narrative game about cyberbullying, for ages 12–16, by
 - Play locally: run `npm start` in this folder, then open the address it prints (`npm run tunnel` also makes the phone work from any network)
 - Playable prototype: [code](code/)
 
-## Design document
-Echo World – Future 2041: structure of the story, the locations and the 3 endings.
+## Process
+- [2026-12-07: game loop diagram](process/2026-12-07/readme.md) (Echo World, locations, loop, 3 endings)
+- [2026-12-08: color palette](process/2026-12-08/readme.md)
 
-![Echo design document](process/design-document/design-document.jpg)
+![Echo game loop diagram](process/2026-12-07/game-loop-diagram.jpg)
+
+![Echo palette](process/2026-12-08/echo-palette.png)
