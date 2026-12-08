@@ -49,3 +49,16 @@ button:active { transform:translateY(2px) scale(.98); box-shadow:0 1px 0 rgba(20
 #toChoose { font-family:var(--hand); font-size:22px; letter-spacing:.04em; border-color:var(--hi); box-shadow:0 0 0 3px rgba(198,238,60,.2), 0 3px 0 rgba(20,20,8,.7); }
 /* NEXUS: thin hand-drawn capitals */
 #status .brand, .gateLogo { font-family:var(--hand); font-weight:400; letter-spacing:.22em; }
+
+/* ---------- the joystick (replaces the flower sticker) ---------- */
+.joy { position:absolute; left:50%; top:52%; width:128px; height:128px; margin:-64px 0 0 -64px; border-radius:50%; touch-action:none; cursor:grab; z-index:2;
+  background:radial-gradient(circle at 50% 40%, rgba(228,224,210,.16), rgba(21,21,29,.85) 70%); border:3px solid var(--pencil); box-shadow:inset 0 0 22px rgba(0,0,0,.7), 0 0 0 5px rgba(228,224,210,.12); }
+.joyKnob { position:absolute; left:50%; top:50%; width:58px; height:58px; margin:-29px 0 0 -29px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #d9d2f5, #807ab8 55%, #4a5990); border:2px solid rgba(255,255,255,.55); box-shadow:0 6px 10px rgba(0,0,0,.55); transition:transform .22s cubic-bezier(.3,1.6,.5,1); }
+.joyKnob.dragging { transition:none; cursor:grabbing; }
+.stArea[data-zone="0"] .joy, .stArea[data-zone="1"] .joy, .stArea[data-zone="2"] .joy { border-color:var(--hi); box-shadow:inset 0 0 22px rgba(0,0,0,.7), 0 0 0 5px rgba(198,238,60,.25), 0 0 22px rgba(198,238,60,.4); }
+/* dotted guides from the stick toward each choice */
+.jg { position:absolute; left:50%; top:52%; height:0; border-top:2px dashed rgba(228,224,210,.35); transform-origin:0 0; pointer-events:none;
+  }
+.stArea[data-zone="0"] .jg[data-k="0"], .stArea[data-zone="1"] .jg[data-k="1"], .stArea[data-zone="2"] .jg[data-k="2"] { border-top-color:var(--hi); border-top-style:solid; }
+.stArea[data-zone="0"] .sz[data-k="0"], .stArea[data-zone="1"] .sz[data-k="1"], .stArea[data-zone="2"] .sz[data-k="2"] { color:#fff; text-shadow:0 0 14px var(--hi); }
+.joyHint { position:absolute; left:0; right:0; bottom:8px; text-align:center; font:16px/1.2 var(--hand); color:rgba(228,224,210,.7); pointer-events:none; }

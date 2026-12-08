@@ -345,32 +345,44 @@ const MECH = {
     mechStops.push(() => clearTimeout(t));
   },
 
-  // A flower sticker to move to one of the places written on the screen (positions in game.spots)
+  // A joystick to go to one of the places written on the screen: push the stick toward your choice, let go to confirm (positions in game.spots)
   drag(list, token) {
     const POS = { tl: [0.22, 0.12], tr: [0.78, 0.12], b: [0.5, 0.9], t: [0.5, 0.1], l: [0.22, 0.5], bl: [0.22, 0.9] };   // x, y in the area
     const spots = game.spots && game.spots.length ? game.spots : [{ i: 2, at: "tl" }, { i: 0, at: "tr" }, { i: 1, at: "b" }];
-    list.innerHTML = `<div class="stArea" id="stArea">${spots.map((sp, k) => `<span class="sz" data-k="${k}" style="left:${POS[sp.at][0] * 100}%;top:${POS[sp.at][1] * 100}%"></span>`).join("")}<div class="stFlower" id="stFlower"></div></div>`;
-    const area = $("stArea"), fl = $("stFlower");
+    const guides = spots.map((sp, k) => `<i class="jg" data-k="${k}" style="--dx:${POS[sp.at][0] - 0.5};--dy:${POS[sp.at][1] - 0.52}"></i>`).join("");
+    list.innerHTML = `<div class="stArea" id="stArea">${guides}${spots.map((sp, k) => `<span class="sz" data-k="${k}" style="left:${POS[sp.at][0] * 100}%;top:${POS[sp.at][1] * 100}%"></span>`).join("")}<div class="joy" id="joy"><div class="joyKnob" id="joyKnob"></div></div><span class="joyHint">${french ? "Pousse le joystick vers ton choix, puis lâche" : "Push the joystick toward your choice, then let go"}</span></div>`;
+    const area = $("stArea"), joy = $("joy"), knob = $("joyKnob");
     area.querySelectorAll(".sz").forEach((el, k) => { el.textContent = pick(game.choices[spots[k].i]); });
-    fl.innerHTML = Flower.svg(1, 84);
-    let x = 0.5, y = 0.52, moved = false, drag = false;
-    const zone = () => {   // the nearest place, once the flower has left the middle
-      if (Math.hypot(x - 0.5, y - 0.52) < 0.16) return -1;
+    area.querySelectorAll(".jg").forEach(g => { const x = parseFloat(g.style.getPropertyValue("--dx")) * area.clientWidth, y = parseFloat(g.style.getPropertyValue("--dy")) * area.clientHeight; g.style.width = Math.hypot(x, y) + "px"; g.style.transform = `rotate(${Math.atan2(y, x)}rad)`; });
+    let dx = 0, dy = 0, drag = false, pushed = false;
+    const R = () => joy.getBoundingClientRect().width / 2 - knob.getBoundingClientRect().width / 2 + 6;
+    const zone = () => {   // the choice the stick points to, once it has left the middle
+      const r = R(); if (Math.hypot(dx, dy) < r * 0.45) return -1;
+      const w = area.clientWidth, h = area.clientHeight, a = Math.atan2(dy, dx);
       let best = 0, d = 9;
-      spots.forEach((sp, k) => { const e = Math.hypot(x - POS[sp.at][0], (y - POS[sp.at][1]) * 0.7); if (e < d) { d = e; best = k; } });
+      spots.forEach((sp, k) => {
+        const t = Math.atan2((POS[sp.at][1] - 0.52) * h, (POS[sp.at][0] - 0.5) * w);
+        const e = Math.abs(Math.atan2(Math.sin(a - t), Math.cos(a - t)));
+        if (e < d) { d = e; best = k; }
+      });
       return best;
     };
-    const place = () => { fl.style.left = (x * 100) + "%"; fl.style.top = (y * 100) + "%"; area.dataset.zone = zone(); };
-    const move = e => { const r = area.getBoundingClientRect(); x = Math.max(0.08, Math.min(0.92, (e.clientX - r.left) / r.width)); y = Math.max(0.1, Math.min(0.92, (e.clientY - r.top) / r.height)); moved = true; place(); };
-    fl.onpointerdown = e => { drag = true; fl.classList.add("dragging"); fl.setPointerCapture(e.pointerId); e.preventDefault(); };
-    fl.onpointermove = e => { if (drag) move(e); };
+    const place = () => { knob.style.transform = `translate(${dx}px, ${dy}px)`; area.dataset.zone = zone(); };
+    const move = e => {
+      const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, max = R();
+      let x = e.clientX - cx, y = e.clientY - cy; const m = Math.hypot(x, y);
+      if (m > max) { x = x / m * max; y = y / m * max; }
+      dx = x; dy = y; pushed = true; place();
+    };
+    joy.onpointerdown = e => { drag = true; knob.classList.add("dragging"); joy.setPointerCapture(e.pointerId); e.preventDefault(); move(e); };
+    joy.onpointermove = e => { if (drag) move(e); };
     const end = () => {
-      if (!drag) return; drag = false; fl.classList.remove("dragging");
+      if (!drag) return; drag = false; knob.classList.remove("dragging");
       const z = zone();
-      if (!moved || z < 0) { x = 0.5; y = 0.52; moved = false; place(); return; }   // not far enough: the flower goes back
+      if (!pushed || z < 0) { dx = 0; dy = 0; pushed = false; place(); return; }   // not pushed far enough: the stick goes back
       buzz(40); answerChoice(token, spots[z].i);
     };
-    fl.onpointerup = end; fl.onpointercancel = end;
+    joy.onpointerup = end; joy.onpointercancel = end;
     place();
   },
 

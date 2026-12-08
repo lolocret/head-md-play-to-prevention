@@ -21,7 +21,7 @@ Testing the paper prototype with the other groups.
 
 ## What we changed
 - One device only, on mobile: **Story screen, then Selection screen, then Story, then Selection**, one single red thread.
-- Moving from one place to another now comes from the story itself, not from a flower to interpret.
+- The flower sticker is replaced by a **joystick**: push the stick toward your choice, let go to confirm. Dotted lines link the stick to each choice, and the one you point at lights up in green.
 
 ## Reference shown in class
 The gameplay loop of another project (Worldwise): title, preparation, itineraries, routes, tableaux, publication, debrief.
