@@ -370,3 +370,27 @@ body.sel #gaugeBox { opacity:1 !important; }
 
 /* ---------- personnages plus petits dans la scène (ils ne doivent pas écraser le décor ni le texte) ---------- */
 #scene .sprite { width:9.5cqh !important; }
+
+/* ---------- RELECTURE GLOBALE : espacement, boutons du bas du chat, cohérence ---------- */
+#bubbles { gap:3px !important; padding:8px 4px 20px !important; }
+.bubble:not(.cont):not(.system) { margin-top:18px !important; }
+.bubble.system { margin:18px auto 8px !important; align-self:center; text-align:center; max-width:88%; }
+.bubble { padding:10px 16px !important; }
+.bubble small { margin-bottom:4px !important; }
+#composer { padding-top:16px !important; border-top:0 !important; }
+#chips { display:flex; flex-direction:column; gap:10px !important; }
+.chip { width:100%; flex:none !important; min-height:52px !important; border-radius:26px !important; padding:0 22px !important; font:600 16px var(--font) !important; letter-spacing:0 !important; text-transform:none !important; text-align:center; }
+#ignoreBtn { margin:12px 0 0 !important; min-height:48px !important; background:none !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; color:#b9c4dd !important; font:500 15px var(--font) !important; text-transform:none !important; letter-spacing:0 !important; }
+#writeRow { display:flex; gap:10px; }
+.bubble { border:0 !important; }
+.threadbar { background:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; box-shadow:none !important; border-bottom:1px solid rgba(222,225,244,.1) !important; }
+
+/* intro (Suivant), bouton principal du jeu : même style que « Choisir » et « Jouer » */
+#choices button, #answer, #playBtn { min-height:56px !important; border-radius:28px !important; border:0 !important; color:#0b1322 !important; font:600 17px var(--font-ui) !important; letter-spacing:.04em; background:linear-gradient(180deg,#b4addf,#8980bf) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 10px 26px rgba(137,128,191,.4) !important; }
+#choices button:active, #answer:active { transform:scale(.97); }
+/* champ de texte en verre sombre (plus de blanc agressif) */
+#nameInput, #writeInput { background:rgba(222,225,244,.10) !important; color:#fff !important; border:0 !important; box-shadow:inset 0 0 0 1px rgba(222,225,244,.18), inset 0 1px 0 rgba(255,255,255,.12) !important; border-radius:16px !important; height:54px; padding:0 18px; font:500 17px var(--font) !important; caret-color:#b9b2e6; }
+#nameInput::placeholder, #writeInput::placeholder { color:rgba(222,225,244,.45); }
+#nameInput:focus, #writeInput:focus { outline:none; box-shadow:inset 0 0 0 2px #8980bf, 0 0 0 4px rgba(137,128,191,.25) !important; }
+.gflower svg { width:46px; height:46px; }
+#gauge { max-width:44% !important; }

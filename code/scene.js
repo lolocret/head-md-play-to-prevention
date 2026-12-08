@@ -72,9 +72,18 @@ const Scene = (() => {
     const name = document.createElement("div"); name.className = "place-name";
     name.textContent = api.french ? p.name.fr : p.name.en; el.appendChild(name);
     const here = BEATS[api.beatId];
-    if (here && beatPlace() === api.current) here.npcs.forEach(n => addSprite(n));
+    if (here && beatPlace() === api.current) spread(here.npcs).forEach(n => addSprite(n));
   }
 
+  // Deux personnages ne doivent pas se superposer : on écarte au moins de 30 % de la largeur de l'écran
+  function spread(list) {
+    const out = list.map(n => ({ ...n }));
+    for (let i = 1; i < out.length; i++) for (let j = 0; j < i; j++) {
+      if (Math.abs(out[i].x - out[j].x) < 30) out[i].x = out[j].x + (out[i].x >= out[j].x ? 30 : -30);
+      out[i].x = Math.max(16, Math.min(84, out[i].x));
+    }
+    return out;
+  }
   function addSprite(n) {
     if (!CHARACTER_FILES.includes(n.id)) return;   // no picture for this one: nothing to load (and no 404 in the console)
     const c = CHARS[n.id], token = api.current, src = `images/characters/${n.id}.png`;
