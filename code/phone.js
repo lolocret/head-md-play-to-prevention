@@ -479,6 +479,23 @@ function toast(title, body, kind, thread) {
   clearTimeout(toast.id); toast.id = setTimeout(() => { n.hidden = true; }, kind === "group" ? 6500 : 4500);
 }
 
+// On fait glisser la notification vers le haut pour la faire disparaître (comme sur iPhone) ; un petit mouvement la remet en place
+(() => {
+  const n = $("notif"); let y0 = null, dy = 0, t0 = 0;
+  n.style.touchAction = "none";
+  n.addEventListener("pointerdown", e => { y0 = e.clientY; dy = 0; t0 = Date.now(); n.style.transition = "none"; n.style.animation = "none"; clearTimeout(toast.id); try { n.setPointerCapture(e.pointerId); } catch (_) {} });
+  n.addEventListener("pointermove", e => { if (y0 === null) return; dy = Math.min(0, e.clientY - y0); n.style.transform = `translateY(${dy}px)`; n.style.opacity = String(Math.max(0.2, 1 + dy / 140)); });
+  const end = () => {
+    if (y0 === null) return;
+    const fast = dy < -12 && Date.now() - t0 < 250;
+    y0 = null;
+    n.style.transition = "transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s";
+    if (dy < -36 || fast) { n.style.transform = "translateY(-140%)"; n.style.opacity = "0"; setTimeout(() => { n.hidden = true; n.style.transform = ""; n.style.opacity = ""; n.style.transition = ""; n.style.animation = ""; }, 300); buzz(8); }
+    else { n.style.transform = ""; n.style.opacity = ""; toast.id = setTimeout(() => { n.hidden = true; }, 3000); }
+  };
+  n.addEventListener("pointerup", end); n.addEventListener("pointercancel", end);
+})();
+
 function renderList() {
   const el = $("list"); el.innerHTML = "";
   const ids = Object.keys(threads).filter(id => threads[id].msgs.length);   // a conversation that has just opened is still empty
