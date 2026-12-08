@@ -412,7 +412,10 @@ Scene.init($("scene"));   // nothing is drawn yet: the pictures load first (see 
     $("qrUrl").textContent = info.url.replace(/^https?:\/\//, "");
     renderLink();
   });
-  Assets.preload(list, p => { $("loaderFill").style.width = Math.round(p * 100) + "%"; }).then(() => {
+  // On n'attend que ce qu'il faut pour afficher le titre : le reste (décors, personnages, images des messages) charge en arrière-plan pendant l'introduction
+  const first = [TITLE.image, INTRO_ALL.map(p => p.image).find(Boolean)].filter(Boolean);
+  Assets.preload(list.filter(p => !first.includes(p)), () => {});
+  Assets.preload(first, p => { $("loaderFill").style.width = Math.round(p * 100) + "%"; }).then(() => {
     render();                                   // the pictures are ready: show the title page
     ["couloir", "classe", "toit", "serre", "chambre", "altaya"].forEach(id => Paint.get(Assets.url(`images/${id}.png`), () => {}, $("scene").clientWidth / $("scene").clientHeight));   // les décors sont peints en arrière-plan (paint.js)
     $("loader").classList.add("done");

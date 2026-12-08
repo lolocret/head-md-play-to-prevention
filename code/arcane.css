@@ -494,3 +494,10 @@ html.role-solo #thread, html.role-solo #list, html.role-solo #journalView { marg
 #scene .fig-img { height:28cqh !important; }
 #scene .sprite { width:17.5cqh !important; }
 #scene .sprite .hairFlower { left:0; top:-4%; width:100%; }
+
+/* ---------- écran de chargement : court, sobre, aux couleurs d'Echo ---------- */
+#loader { background:radial-gradient(120% 80% at 50% 30%, #2b3868 0%, #0f1828 70%); transition:opacity .35s ease; }
+#loader b { font:700 clamp(34px, 11vw, 52px)/1 var(--font-display) !important; letter-spacing:.34em !important; padding-left:.34em; color:#dee1f4 !important; text-shadow:0 0 24px rgba(137,128,191,.8); }
+#loaderBar { height:3px !important; background:rgba(222,225,244,.14) !important; }
+#loaderBar i { background:linear-gradient(90deg,#8daebd,#8980bf) !important; }
+#loaderText { font:500 11px var(--font-ui) !important; }
