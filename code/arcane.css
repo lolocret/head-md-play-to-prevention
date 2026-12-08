@@ -416,3 +416,19 @@ html.role-phone #choiceView.emojiMode .choice.emoji { height:auto !important; mi
 /* la jauge occupe le haut de l'écran : on laisse la place à tous les écrans de choix */
 html.role-phone #choiceView { padding-top:calc(env(safe-area-inset-top) + 62px) !important; }
 html.role-phone #choiceView.emojiMode { padding-top:calc(env(safe-area-inset-top) + 62px) !important; }
+
+/* ---------- PENSÉE EN HAUT (nuage) + JAUGE PLEINE LARGEUR EN BAS ---------- */
+body:not(.ended) #screenText { top:0 !important; bottom:auto !important; background:none !important; padding:calc(env(safe-area-inset-top) + 16px) 18px 44px !important; }
+body:not(.ended) #screenText #storyLine { position:relative; border-radius:46px 40px 48px 38px / 40px 44px 38px 46px !important; padding:22px 26px !important; text-align:center; background:rgba(20,30,52,.62) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 14px 40px rgba(5,10,22,.5) !important; border:1px solid rgba(222,225,244,.16) !important; }
+/* les petites bulles de la pensée, qui descendent vers le personnage */
+body:not(.ended) #screenText #storyLine::before, body:not(.ended) #screenText #storyLine::after { content:""; position:absolute; border-radius:50%; background:rgba(20,30,52,.62); border:1px solid rgba(222,225,244,.16); box-shadow:inset 0 1px 0 rgba(255,255,255,.2); }
+body:not(.ended) #screenText #storyLine::before { width:20px; height:20px; left:22%; bottom:-26px; }
+body:not(.ended) #screenText #storyLine::after { width:11px; height:11px; left:calc(22% - 10px); bottom:-44px; }
+#gaugeBox { top:auto !important; bottom:calc(env(safe-area-inset-bottom) + 26px) !important; left:0 !important; right:0 !important; padding:0 20px !important; }
+#gauge { max-width:none !important; margin:0 !important; gap:12px; }
+#gaugeBar { height:8px !important; border-radius:4px; }
+.gflower svg { width:38px; height:38px; }
+#toChoose { bottom:calc(env(safe-area-inset-bottom) + 84px) !important; }
+html.role-solo #app { padding-bottom:calc(env(safe-area-inset-bottom) + 72px) !important; }
+@media (prefers-reduced-motion: no-preference) { body:not(.ended) #screenText #storyLine { animation:thoughtIn .7s var(--spring) both; } }
+@keyframes thoughtIn { from { opacity:0; transform:translateY(-14px) scale(.92); } to { opacity:1; transform:none; } }
