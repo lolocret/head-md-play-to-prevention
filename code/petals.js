@@ -22,7 +22,7 @@ const Petals = (() => {
     const el = document.createElement("div"); el.className = "petal"; el.style.cssText = `width:${s}px;height:${s * 1.5}px`;
     el.innerHTML = shape(SET.colors[Math.floor(Math.random() * SET.colors.length)]);
     layer.appendChild(el);
-    const x1 = rnd(16, lr.width - 16), y1 = lr.height - s * 1.5 - rnd(3, 12), rot = rnd(-160, 160), amp = rnd(14, 34), dir = Math.random() < .5 ? -1 : 1;
+    const x1 = rnd(16, lr.width - 16), y1 = lr.height - s * 1.5 - rnd(2, 6), rot = rnd(-160, 160), amp = rnd(14, 34), dir = Math.random() < .5 ? -1 : 1;
     const pt = t => `translate(${(o.x + (x1 - o.x) * t + Math.sin(t * Math.PI * 3) * amp * dir * (1 - t * .4)).toFixed(1)}px, ${(o.y + (y1 - o.y) * Math.pow(t, 1.5)).toFixed(1)}px) rotate(${(rot * t + Math.sin(t * 9) * 25).toFixed(0)}deg)`;
     const rest = `translate(${x1.toFixed(1)}px, ${y1.toFixed(1)}px) rotate(${rot.toFixed(0)}deg)`;
     if (still) { el.style.transform = rest; items.push({ el }); return; }

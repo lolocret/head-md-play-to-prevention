@@ -312,3 +312,12 @@ html #sheetClose { border:0; background:none; box-shadow:none; }
 #petals .petal { position:absolute; left:0; top:0; will-change:transform; filter:drop-shadow(0 2px 3px rgba(8,14,28,.5)); }
 #toChoose { bottom:calc(30px + env(safe-area-inset-bottom)); }
 #screenText { padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
+
+/* ---------- corrections chat : contour jamais coupé, pas de points, marge basse pour les pétales ---------- */
+#bubbles { padding-left:4px; padding-right:4px; }
+.bubble.tappable { box-shadow:none !important; outline:2px solid #8980bf; outline-offset:-2px; }
+.bubble.tappable::after { content:none !important; }
+.bubble img { display:block; width:100%; border-radius:14px; }
+#composer { padding-bottom:calc(36px + env(safe-area-inset-bottom)); }
+#hint { text-align:center; }
+#ignoreBtn { margin-bottom:6px; }
