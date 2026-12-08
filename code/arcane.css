@@ -198,3 +198,17 @@ html.role-phone #app { padding-top:0; }
   html.role-solo #app, #stage, #screenText, #gaugeBox, button, .choice, .bubble, #notif, .sheetbox, .joyKnob, .sz { transition:none !important; animation:none !important; }
   #choiceList > *, #chips > *, #toChoose, #screenText #storyLine { animation:none !important; }
 }
+
+/* ---------- TYPOGRAPHIE ARCANE / CYBERPUNK ----------
+   --font-display : titres (Syncopate, large et tranchant) ; --font-ui : boutons et étiquettes (Chakra Petch, anguleux) ; --font : texte courant (Inter, très lisible).
+   Pour changer d'association, remplace ces 3 variables (voir code/fonts-cyber.html). */
+:root { --font-display:"Syncopate", "Inter", sans-serif; --font-ui:"Chakra Petch", "Inter", sans-serif; }
+#gameName { font-family:var(--font-display); font-weight:700; letter-spacing:.2em; padding-left:.2em; font-size:clamp(40px, 15vw, 74px); }
+#loader b { font-family:var(--font-display); font-weight:700; letter-spacing:.2em; }
+#main h1, #gateText, #choicePrompt { font-family:var(--font-display); font-weight:700; letter-spacing:.02em; text-transform:uppercase; font-size:clamp(17px, 5vw, 21px); line-height:1.3; }
+html.role-solo #main h1 { font-size:clamp(17px, 5vw, 21px); }
+#toChoose, #playBtn, #answer, .chip, #closeText { font-family:var(--font-ui); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:15px; }
+.choice, #choiceList button, .sz, .bubble small { font-family:var(--font-ui); font-weight:600; letter-spacing:.02em; }
+.choice { font-size:18px; }
+#status .brand, .gateLogo, #scene .place-name, #viewBar h2, .choice small, #tagline, #credits, #loader p { font-family:var(--font-ui); font-weight:600; letter-spacing:.24em; text-transform:uppercase; }
+#tagline { letter-spacing:.06em; text-transform:none; font-weight:500; font-size:17px; }

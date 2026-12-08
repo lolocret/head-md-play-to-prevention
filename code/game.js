@@ -400,7 +400,7 @@ Scene.init($("scene"));   // nothing is drawn yet: the pictures load first (see 
   });
   Assets.preload(list, p => { $("loaderFill").style.width = Math.round(p * 100) + "%"; }).then(() => {
     render();                                   // the pictures are ready: show the title page
-    ["couloir", "classe", "toit", "serre", "chambre", "altaya"].forEach(id => Paint.get(Assets.url(`images/${id}.png`), () => {}));   // les décors sont peints en arrière-plan (paint.js)
+    ["couloir", "classe", "toit", "serre", "chambre", "altaya"].forEach(id => Paint.get(Assets.url(`images/${id}.png`), () => {}, $("scene").clientWidth / $("scene").clientHeight));   // les décors sont peints en arrière-plan (paint.js)
     $("loader").classList.add("done");
     setTimeout(() => { $("loader").hidden = true; }, 600);
   });
