@@ -212,3 +212,97 @@ html.role-solo #main h1 { font-size:clamp(17px, 5vw, 21px); }
 .choice { font-size:18px; }
 #status .brand, .gateLogo, #scene .place-name, #viewBar h2, .choice small, #tagline, #credits, #loader p { font-family:var(--font-ui); font-weight:600; letter-spacing:.24em; text-transform:uppercase; }
 #tagline { letter-spacing:.06em; text-transform:none; font-weight:500; font-size:17px; }
+
+/* ---------- RETOUR À UN DESIGN NET : plus aucune texture sur les images ; boutons et cartes plus précis ---------- */
+body::before, body::after { display:none !important; }   /* plus de grain ni de traits de pinceau */
+#scene { filter:none; }
+body[data-stage="2"] #scene, body[data-stage="3"] #scene { filter:saturate(.75); }
+html.lite #scene .fig-img, #scene .fig-img { filter:drop-shadow(0 6px 10px rgba(8,14,28,.55)); }   /* plus de contour d'encre texturé */
+
+/* même marges partout : la carte de texte et le bouton ont exactement la même largeur */
+#screenText { padding:60px 20px calc(96px + env(safe-area-inset-bottom)); }
+#screenText #storyLine { max-width:none; border-radius:24px; padding:18px 20px; }
+#toChoose { left:20px; right:20px; width:auto; min-width:0; transform:none; bottom:calc(22px + env(safe-area-inset-bottom)); height:56px; min-height:56px; border-radius:28px; animation:toChooseIn .5s var(--ease) both; }
+#toChoose:active { transform:scale(.97); }
+@keyframes toChooseIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+@media (min-width:700px) { #toChoose { left:20px; right:20px; } }
+
+/* bouton principal : un seul style, partout (Jouer, Choisir, Entrer) */
+#toChoose, #playBtn, #answer, html #playBtn, html #answer { height:56px; min-height:56px; border-radius:28px; padding:0 32px; font-size:15px; font-weight:700; letter-spacing:.16em; color:#0b1322; background:linear-gradient(180deg, #a39bd4, #8980bf) !important; box-shadow:0 10px 28px rgba(137,128,191,.4), inset 0 1px 0 rgba(255,255,255,.4); }
+html #playBtn { min-width:220px; }
+
+/* cartes de choix : nettes, avec une flèche à droite comme dans les réglages iOS */
+.choice, #choiceList button.choice { position:relative; padding:17px 46px 17px 20px; border-radius:20px; border:1px solid rgba(222,225,244,.14); background:rgba(30,46,72,.62); text-align:left; }
+.choice::after { content:"›"; position:absolute; right:20px; top:50%; transform:translateY(-52%); font:400 26px/1 var(--font); color:rgba(222,225,244,.45); transition:transform .3s var(--spring), color .2s; }
+.choice:active::after, .choice:hover::after { color:#dee1f4; transform:translate(3px, -52%); }
+.choice.emoji::after, .choice.bigtile::after, #choiceView.emojiMode .choice::after { content:none; }
+
+/* tuiles photo (fil News) : coins nets, anneau lilas quand on appuie */
+#choiceView.emojiMode .choice.emoji, #choiceList .emoji { border-radius:22px; overflow:hidden; border:1px solid rgba(222,225,244,.14); }
+#choiceList .emoji:active { box-shadow:0 0 0 3px #8980bf; }
+
+/* jauge d'Echo : fine et nette */
+#gaugeBar { height:4px; } 
+#status { background:rgba(15,24,40,.7); }
+
+/* ---------- JOYSTICK : cartes de choix en haut (avec flèche), grande manette sous le pouce ----------
+   Réglages : taille de la base (.joy width/height) et de la boule (.joyKnob), hauteur de la zone tactile (.joyPad min-height). */
+.stArea { height:auto !important; flex:1; min-height:0; display:flex; flex-direction:column; gap:14px; border:0; background:none; overflow:visible; container-type:normal; align-self:stretch; }
+.joyCards { display:flex; flex-direction:column; gap:10px; }
+.jcard { display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:14px 16px; border-radius:20px; font-family:var(--font-ui); font-size:18px; font-weight:600; letter-spacing:.02em; background:rgba(30,46,72,.62); border:1px solid rgba(222,225,244,.14); transition:background .25s ease, border-color .25s ease, transform .35s var(--spring), box-shadow .25s ease; }
+.jarrow { flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:rgba(222,225,244,.1); color:#8daebd; transition:background .25s, color .25s; }
+.jarrow svg { transform:rotate(var(--a)); }
+.stArea[data-zone="0"] .jcard[data-k="0"], .stArea[data-zone="1"] .jcard[data-k="1"], .stArea[data-zone="2"] .jcard[data-k="2"] { background:rgba(137,128,191,.32); border-color:#8980bf; box-shadow:0 0 0 3px rgba(137,128,191,.25); }
+.stArea[data-zone="0"] .jcard[data-k="0"] .jarrow, .stArea[data-zone="1"] .jcard[data-k="1"] .jarrow, .stArea[data-zone="2"] .jcard[data-k="2"] .jarrow { background:#8980bf; color:#0b1322; }
+.joyPad { position:relative; flex:1; min-height:220px; display:grid; place-items:center; touch-action:none; border-radius:28px; background:rgba(222,225,244,.04); border:1px solid rgba(222,225,244,.1); cursor:grab; }
+.joyPad .joy { position:relative; left:auto; top:auto; margin:0; width:178px; height:178px; z-index:1; }
+.joyPad .joyKnob { width:76px; height:76px; margin:-38px 0 0 -38px; }
+.joyDir { position:absolute; left:50%; top:50%; width:14px; height:14px; margin:-7px; border-radius:50%; background:#dee1f4; box-shadow:0 0 12px #8980bf; opacity:0; transition:opacity .2s; pointer-events:none; }
+.stArea[data-zone="0"] .joy, .stArea[data-zone="1"] .joy, .stArea[data-zone="2"] .joy { border-color:#8980bf; box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 4px rgba(137,128,191,.28), 0 18px 40px rgba(0,0,0,.4); }
+.joyHint { position:absolute; left:0; right:0; bottom:12px; text-align:center; font:500 14px/1.2 var(--font); color:rgba(222,225,244,.6); pointer-events:none; }
+
+/* ---------- CHAT DE GROUPE « iMessage » (d'après tes dessins : en-tête avec rond + nom, bulles, feuille du bas avec 4 icônes et « Ne pas répondre ») ----------
+   Règles suivies : grille de 8 px, zones tactiles d'au moins 44 px, hiérarchie (nom > message > heure), mouvement seulement quand il aide (nouveau message, feuille qui monte). */
+.threadbar { gap:12px; padding:4px 0 12px; border-bottom:1px solid var(--glass-line); margin-bottom:8px; }
+.tAvatar { flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font:700 15px var(--font-ui); letter-spacing:.04em; color:#fff; background:linear-gradient(145deg, var(--c, #8980bf), #1e2e48); box-shadow:inset 0 1px 0 rgba(255,255,255,.3); }
+#threadTitle { font-family:var(--font); font-size:20px; font-weight:700; letter-spacing:-.02em; color:#fff; }
+#back, #closeView { width:44px; height:44px; min-height:44px; }
+#status .ibtn { width:44px; height:44px; }
+#bubbles { gap:2px; padding:4px 0 16px; scroll-behavior:smooth; overscroll-behavior:contain; }
+.bubble { animation:none; max-width:78%; padding:9px 14px; border-radius:20px; line-height:1.35; font-size:16px; }
+.bubble:not(.cont):not(.system) { margin-top:10px; }
+.bubble.cont { border-top-left-radius:8px; } .bubble.me.cont { border-top-left-radius:20px; border-top-right-radius:8px; }
+.bubble.last { border-bottom-left-radius:6px; } .bubble.me.last { border-bottom-left-radius:20px; border-bottom-right-radius:6px; }
+.bubble.new { animation:bubbleIn .5s var(--spring) both; }
+@keyframes bubbleIn { from { opacity:0; transform:translateY(14px) scale(.9); transform-origin:left bottom; } to { opacity:1; transform:none; } }
+.bubble.me.new { transform-origin:right bottom; }
+.bubble small { font-size:13px; letter-spacing:.01em; margin-bottom:3px; }
+.bubble time { font-size:11px; opacity:.7; margin-top:4px; }
+.bubble.system { background:none; font-size:13px; color:#8daebd; margin-top:12px; }
+.bubble.tappable { background:rgba(137,128,191,.22); box-shadow:0 0 0 2px #8980bf; }
+.bubble.tappable::after { content:"•••"; font-size:12px; letter-spacing:3px; color:#b9b2e6; }
+
+/* zone du bas : réponses en pilules, « Ne pas répondre » en bouton large (comme dans ton dessin) */
+#composer { padding:12px 0 calc(12px + env(safe-area-inset-bottom)); }
+#hint { font-size:13px; color:#8daebd; margin-bottom:10px; }
+#chips { gap:8px; }
+.chip { min-height:48px; padding:0 20px; font-size:15px; }
+html #ignoreBtn, #ignoreBtn { display:block; width:100%; margin:10px 0 0; min-height:52px; border-radius:26px; background:rgba(222,225,244,.08); border:1px solid var(--glass-line); color:#dee1f4; font-family:var(--font-ui); font-size:15px; font-weight:600; letter-spacing:.06em; text-decoration:none; padding:0 20px; }
+#writeRow input { height:52px; border-radius:26px; }
+
+/* feuille du bas : poignée, 4 icônes, boutons larges */
+#sheet { background:rgba(8,14,28,.5); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); animation:fadeIn .3s ease both; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.sheetbox { position:relative; padding:28px 16px calc(16px + env(safe-area-inset-bottom)); border-radius:28px 28px 0 0; animation:sheetUp .5s var(--ease) both; }
+.sheetbox::before { content:""; position:absolute; top:10px; left:50%; width:40px; height:5px; margin-left:-20px; border-radius:3px; background:rgba(222,225,244,.3); }
+@keyframes sheetUp { from { transform:translateY(100%); } to { transform:none; } }
+#sheetBtns { gap:8px; }
+#sheetBtns button { min-height:56px; border-radius:20px; font-family:var(--font-ui); font-weight:600; letter-spacing:.03em; border:1px solid var(--glass-line); background:rgba(222,225,244,.08); }
+#sheetBtns button.emojiReact { min-height:72px; font-size:32px; border-radius:22px; }
+#sheetBtns button:not(.emojiReact) { background:rgba(137,128,191,.28); border-color:#8980bf; }
+#sheetClose { width:100%; min-height:52px; margin-top:8px; border-radius:26px; background:none; border:0; color:#8daebd; font-family:var(--font-ui); font-weight:600; letter-spacing:.06em; }
+@media (prefers-reduced-motion: reduce) { .bubble.new, #sheet, .sheetbox { animation:none !important; } #bubbles { scroll-behavior:auto; } }
+
+.bubble.tappable { box-shadow:0 0 0 2px #8980bf !important; background:rgba(137,128,191,.26) !important; }
+html #sheetClose { border:0; background:none; box-shadow:none; }
+.threadbar { margin-top:12px; }

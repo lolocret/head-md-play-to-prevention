@@ -345,44 +345,47 @@ const MECH = {
     mechStops.push(() => clearTimeout(t));
   },
 
-  // A joystick to go to one of the places written on the screen: push the stick toward your choice, let go to confirm (positions in game.spots)
+  // Un joystick pour choisir : les choix sont en cartes en haut (chacune avec une flèche de direction), la manette est en bas, sous le pouce.
+  // On pousse la manette vers la flèche de son choix : la carte s'allume ; on relâche pour valider. On peut aussi toucher une carte directement.
   drag(list, token) {
-    const POS = { tl: [0.22, 0.12], tr: [0.78, 0.12], b: [0.5, 0.9], t: [0.5, 0.1], l: [0.22, 0.5], bl: [0.22, 0.9] };   // x, y in the area
+    const POS = { tl: [0.22, 0.12], tr: [0.78, 0.12], b: [0.5, 0.9], t: [0.5, 0.1], l: [0.22, 0.5], bl: [0.22, 0.9] };   // direction de chaque choix (x, y)
     const spots = game.spots && game.spots.length ? game.spots : [{ i: 2, at: "tl" }, { i: 0, at: "tr" }, { i: 1, at: "b" }];
-    const guides = spots.map((sp, k) => `<i class="jg" data-k="${k}" style="--dx:${POS[sp.at][0] - 0.5};--dy:${POS[sp.at][1] - 0.52}"></i>`).join("");
-    list.innerHTML = `<div class="stArea" id="stArea">${guides}${spots.map((sp, k) => `<span class="sz" data-k="${k}" style="left:${POS[sp.at][0] * 100}%;top:${POS[sp.at][1] * 100}%"></span>`).join("")}<div class="joy" id="joy"><div class="joyKnob" id="joyKnob"></div></div><span class="joyHint">${french ? "Pousse le joystick vers ton choix, puis lâche" : "Push the joystick toward your choice, then let go"}</span></div>`;
-    const area = $("stArea"), joy = $("joy"), knob = $("joyKnob");
-    area.querySelectorAll(".sz").forEach((el, k) => { el.textContent = pick(game.choices[spots[k].i]); });
-    area.querySelectorAll(".jg").forEach(g => { const x = parseFloat(g.style.getPropertyValue("--dx")) * area.clientWidth, y = parseFloat(g.style.getPropertyValue("--dy")) * area.clientHeight; g.style.width = Math.hypot(x, y) + "px"; g.style.transform = `rotate(${Math.atan2(y, x)}rad)`; });
-    let dx = 0, dy = 0, drag = false, pushed = false;
-    const R = () => joy.getBoundingClientRect().width / 2 - knob.getBoundingClientRect().width / 2 + 6;
-    const zone = () => {   // the choice the stick points to, once it has left the middle
-      const r = R(); if (Math.hypot(dx, dy) < r * 0.45) return -1;
-      const w = area.clientWidth, h = area.clientHeight, a = Math.atan2(dy, dx);
-      let best = 0, d = 9;
-      spots.forEach((sp, k) => {
-        const t = Math.atan2((POS[sp.at][1] - 0.52) * h, (POS[sp.at][0] - 0.5) * w);
-        const e = Math.abs(Math.atan2(Math.sin(a - t), Math.cos(a - t)));
-        if (e < d) { d = e; best = k; }
-      });
+    const ang = spots.map(sp => Math.atan2(POS[sp.at][1] - 0.52, POS[sp.at][0] - 0.5));   // angle de chaque choix
+    const ARROW = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    const order = spots.map((_, k) => k).sort((p, q) => POS[spots[p].at][1] - POS[spots[q].at][1] || POS[spots[p].at][0] - POS[spots[q].at][0]);   // du haut vers le bas
+    list.innerHTML = `<div class="stArea" id="stArea" data-zone="-1"><div class="joyCards">${order.map(k => `<button type="button" class="jcard" data-k="${k}"><span class="jarrow" style="--a:${Math.round(ang[k] * 180 / Math.PI + 90)}deg">${ARROW}</span><span class="jtxt"></span></button>`).join("")}</div>
+      <div class="joyPad" id="joyPad"><div class="joy" id="joy"><i class="joyDir" id="joyDir"></i><div class="joyKnob" id="joyKnob"></div></div><span class="joyHint">${french ? "Pousse vers ton choix, relâche pour valider" : "Push toward your choice, let go to confirm"}</span></div></div>`;
+    const area = $("stArea"), pad = $("joyPad"), joy = $("joy"), knob = $("joyKnob"), dirEl = $("joyDir");
+    area.querySelectorAll(".jcard").forEach(c => { const k = +c.dataset.k; c.querySelector(".jtxt").textContent = pick(game.choices[spots[k].i]); c.onclick = () => { buzz(40); answerChoice(token, spots[k].i); }; });
+    let dx = 0, dy = 0, drag = false, pushed = false, lastZone = -1;
+    const R = () => joy.getBoundingClientRect().width / 2 - knob.getBoundingClientRect().width / 2 + 8;
+    const zone = () => {
+      if (Math.hypot(dx, dy) < R() * 0.4) return -1;
+      const a = Math.atan2(dy, dx); let best = 0, d = 9;
+      ang.forEach((t, k) => { const e = Math.abs(Math.atan2(Math.sin(a - t), Math.cos(a - t))); if (e < d) { d = e; best = k; } });
       return best;
     };
-    const place = () => { knob.style.transform = `translate(${dx}px, ${dy}px)`; area.dataset.zone = zone(); };
-    const move = e => {
+    const place = () => {
+      knob.style.transform = `translate(${dx}px, ${dy}px)`;
+      const z = zone(); area.dataset.zone = z;
+      if (z !== lastZone) { if (z >= 0) buzz(10); lastZone = z; }   // un petit tic quand on change de choix
+      if (z >= 0) { const r = joy.getBoundingClientRect().width / 2 - 6; dirEl.style.transform = `rotate(${ang[z]}rad) translateX(${r}px)`; dirEl.style.opacity = 1; } else dirEl.style.opacity = 0;
+    };
+    const move = e => {   // la manette suit le doigt depuis n'importe où sur le pad (pas besoin de viser la boule)
       const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, max = R();
       let x = e.clientX - cx, y = e.clientY - cy; const m = Math.hypot(x, y);
       if (m > max) { x = x / m * max; y = y / m * max; }
       dx = x; dy = y; pushed = true; place();
     };
-    joy.onpointerdown = e => { drag = true; knob.classList.add("dragging"); joy.setPointerCapture(e.pointerId); e.preventDefault(); move(e); };
-    joy.onpointermove = e => { if (drag) move(e); };
+    pad.onpointerdown = e => { drag = true; knob.classList.add("dragging"); pad.setPointerCapture(e.pointerId); e.preventDefault(); move(e); };
+    pad.onpointermove = e => { if (drag) move(e); };
     const end = () => {
       if (!drag) return; drag = false; knob.classList.remove("dragging");
       const z = zone();
-      if (!pushed || z < 0) { dx = 0; dy = 0; pushed = false; place(); return; }   // not pushed far enough: the stick goes back
+      if (!pushed || z < 0) { dx = 0; dy = 0; pushed = false; place(); return; }   // pas assez poussé : la manette revient au centre
       buzz(40); answerChoice(token, spots[z].i);
     };
-    joy.onpointerup = end; joy.onpointercancel = end;
+    pad.onpointerup = end; pad.onpointercancel = end;
     place();
   },
 
@@ -504,20 +507,26 @@ const usesSheet = () => { const t = threads[openThread]; return !!(chat && t && 
 const sheetChoices = key => (chat ? chat.choices.map((c, i) => ({ c, i })).filter(x => (x.c.kind === "react" && x.c.msg === key) || (usesSheet() && ["reply", "action", "meme"].includes(x.c.kind))) : []);
 function renderThread() {
   const t = threads[openThread]; if (!t) return;
-  $("threadTitle").textContent = pick(t.name);
+  const name = pick(t.name);
+  $("threadTitle").textContent = name;
+  const av = $("threadAvatar"); av.textContent = name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase(); av.style.setProperty("--c", colorOf(name));
   const box = $("bubbles"); box.innerHTML = "";
   const canReact = key => chat && chat.ready && !chat.answered && sheetChoices(key).length > 0;
-  t.msgs.forEach(m => {
-    const mine = m.from === "__me";
-    const d = document.createElement("div"); d.className = "bubble" + (mine ? " me" : (m.from ? "" : " system"));
-    if (m.from && !mine) { const s = document.createElement("small"); s.textContent = m.from; s.style.setProperty("--c", colorOf(m.from)); d.appendChild(s); }
+  const seen = t.shown || 0;   // seuls les nouveaux messages arrivent avec une animation (les anciens ne bougent pas)
+  const kind = m => m.from === "__me" ? "me" : (m.from ? "them:" + m.from : "sys");
+  t.msgs.forEach((m, n) => {
+    const mine = m.from === "__me", k = kind(m), prev = t.msgs[n - 1], next = t.msgs[n + 1];
+    const first = !prev || kind(prev) !== k, last = !next || kind(next) !== k;   // les messages d'une même personne forment un groupe
+    const d = document.createElement("div"); d.className = "bubble" + (mine ? " me" : (m.from ? "" : " system")) + (first ? "" : " cont") + (last ? " last" : "") + (n >= seen ? " new" : "");
+    if (m.from && !mine && first) { const s = document.createElement("small"); s.textContent = m.from; s.style.setProperty("--c", colorOf(m.from)); d.appendChild(s); }
     if (m.image) { const im = document.createElement("img"); im.src = Assets.url(m.image); im.alt = pick(m); d.appendChild(im); }
     else d.appendChild(document.createTextNode(pick(m)));
-    if (m.time && !m.sys) { const tm = document.createElement("time"); tm.textContent = m.time; d.appendChild(tm); }
+    if (m.time && !m.sys && last) { const tm = document.createElement("time"); tm.textContent = m.time; d.appendChild(tm); }
     if (m.key && view === "chat") { d.dataset.key = m.key; if (canReact(m.key)) { d.classList.add("tappable"); d.onclick = () => openSheet(m.key); } }
     box.appendChild(d);
   });
-  box.scrollTop = box.scrollHeight;
+  t.shown = t.msgs.length;
+  box.scrollTo({ top: box.scrollHeight, behavior: seen ? "smooth" : "auto" });
 }
 
 

@@ -4,7 +4,7 @@
 const Paint = (() => {
   // ------------------------------------------------------------ RÉGLAGES (à ajuster toi-même)
   const PAINT = {
-    on: true,        // false = les décors restent des photos (aucun calcul)
+    on: false,       // true = décors « peints » (texture) ; false = images d'origine, nettes, sans texture (aucun calcul)
     radius: 2,       // taille des « coups de pinceau » (1 = très fin, 4 = très gros). Plus c'est grand, plus c'est lent et plus on voit des blocs.
     keep: 0.4,       // part des détails de l'image d'origine gardée par-dessus la peinture (0 = peinture pure, 0.6 = très net). Évite l'effet mosaïque.
     width: 560,      // largeur de calcul en pixels, sur la zone réellement visible à l'écran. Plus petit = plus rapide, plus flou.

@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syncopate:wght@700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#0f1828">
   <link rel="stylesheet" href="mobile.css?v=20261208b">
-  <link rel="stylesheet" href="arcane.css?v=20261208l">
+  <link rel="stylesheet" href="arcane.css?v=20261208p">
   <script>/* ?room=ABCD = the phone (remote); otherwise the computer (screen) */ (function () { const q = new URLSearchParams(location.search); document.documentElement.className = q.get("room") ? "role-phone" : q.get("duo") ? "role-screen" : "role-phone role-solo"; })();</script>
 </head>
 <body class="pre-game on-title">
@@ -126,6 +126,7 @@
         <button id="back" aria-label="Retour">
           <svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg>
         </button>
+        <span class="avatar tAvatar" id="threadAvatar"></span>
         <h2 id="threadTitle"></h2>
         <button id="leaveBtn" hidden></button>
       </div>
@@ -196,7 +197,7 @@
       ? ["story.js", "assets.js", "flower.js", "avatar.js", "cropper.js", "lib/peerjs.min.js", "link.js", "phone.js"]
       : ["story.js", "assets.js", "flower.js", "avatar.js", "cropper.js", "lib/qrcode.min.js", "lib/peerjs.min.js", "link.js", "nexus.js", "paint.js", "scene.js", "game.js"];
     function Link_role() { return document.documentElement.classList.contains("role-phone") ? "phone" : "host"; }
-    const V = "20261208f";   // change it when publishing: browsers then fetch the new files
+    const V = "20261208i";   // change it when publishing: browsers then fetch the new files
     files.forEach(f => document.write('<script src="' + f + '?v=' + V + '"><\/script>'));
   </script>
 </body>
