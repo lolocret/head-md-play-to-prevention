@@ -599,7 +599,7 @@ html .choice.emoji img { position:absolute; inset:0; width:100%; height:100%; ob
 
 /* ---------- ONE DEVICE: story screen <-> selection screen ---------- */
 html.role-solo #linkBanner { display:none !important; }
-html.role-solo body:not(.sel) #app { display:none !important; }
+/* l'écran Sélection glisse et se fond (voir arcane.css) au lieu d'apparaître d'un coup */
 html.role-solo #app.on-gate { z-index:8; }
 #toChoose { position:fixed; z-index:7; left:50%; transform:translateX(-50%); bottom:calc(26px + env(safe-area-inset-bottom)); min-width:220px; min-height:54px; font-size:18px; letter-spacing:.08em; animation:rise .5s ease both; }
 #toChoose:active { transform:translateX(-50%) translateY(2px) scale(.98); }

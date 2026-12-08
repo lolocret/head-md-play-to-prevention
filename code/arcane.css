@@ -126,3 +126,75 @@ body[data-stage="2"] #scene, body[data-stage="3"] #scene { filter:saturate(.7) c
     margin:var(--frame-gap) auto; border-radius:42px;
     box-shadow:0 0 0 2px rgba(222,225,244,.18), 0 0 0 10px #0d1424, 0 0 0 11px rgba(222,225,244,.14), 0 40px 90px rgba(0,0,0,.65); }
 }
+
+/* ---------- DESIGN FLUIDE « APPLE » : ressorts, transitions entre écrans, verre, apparitions échelonnées ----------
+   Réglages : --spring (rebond des boutons), --ease (glissements), --t (durée des transitions). */
+:root { --spring:cubic-bezier(.34, 1.56, .64, 1); --ease:cubic-bezier(.32, .72, 0, 1); --t:.45s; }
+
+/* l'écran Sélection arrive par le bas et se fond ; l'Histoire recule un peu */
+html.role-solo #app { transition:opacity .35s ease, transform var(--t) var(--ease), visibility 0s; }
+html.role-solo body:not(.sel) #app { opacity:0; transform:translateY(28px) scale(.97); visibility:hidden; pointer-events:none; transition:opacity .3s ease, transform var(--t) var(--ease), visibility 0s .45s; }
+#stage, #screenText, #gaugeBox { transition:transform var(--t) var(--ease), opacity .35s ease, filter var(--t) var(--ease); }
+body.sel #stage { transform:scale(.96); filter:blur(6px) brightness(.7); }
+body.sel #screenText, body.sel #gaugeBox, body.sel #toChoose { opacity:0; pointer-events:none; }
+#screenText { animation:none; }
+#screenText #storyLine { animation:sheetIn .6s var(--ease) both; }
+@keyframes sheetIn { from { opacity:0; transform:translateY(18px) scale(.98); } to { opacity:1; transform:none; } }
+@keyframes toChooseIn { from { opacity:0; transform:translateX(-50%) translateY(18px) scale(.98); } to { opacity:1; transform:translateX(-50%); } }
+@keyframes cardIn { from { opacity:0; transform:translateY(16px) scale(.97); } to { opacity:1; transform:none; } }
+
+/* boutons : ressort à l'appui, lumière douce, pas d'ombre dure */
+button { transition:transform .35s var(--spring), background .25s ease, box-shadow .25s ease, opacity .2s ease, border-color .25s ease; will-change:transform; }
+button:active { transform:scale(.955); transition-duration:.12s; }
+#toChoose { animation:toChooseIn .55s var(--ease) both; box-shadow:0 10px 30px rgba(137,128,191,.4), inset 0 1px 0 rgba(255,255,255,.35); }
+#toChoose:active { transform:translateX(-50%) scale(.955); }
+#toChoose, #playBtn, #answer { background:linear-gradient(180deg, #9a92cc, #8980bf); }
+@media (hover:hover) { button:hover { background:rgba(222,225,244,.16); } #toChoose:hover, #playBtn:hover, #answer:hover { background:linear-gradient(180deg, #a69fd6, #9188c6) !important; } }
+
+/* choix : cartes qui entrent l'une après l'autre */
+#choiceList > *, #chips > * { animation:cardIn .5s var(--ease) both; }
+#choiceList > :nth-child(2), #chips > :nth-child(2) { animation-delay:.06s; } #choiceList > :nth-child(3), #chips > :nth-child(3) { animation-delay:.12s; } #choiceList > :nth-child(4), #chips > :nth-child(4) { animation-delay:.18s; } #choiceList > :nth-child(n+5), #chips > :nth-child(n+5) { animation-delay:.24s; }
+.choice { border-radius:20px; padding:16px 18px; backdrop-filter:blur(22px) saturate(1.5); -webkit-backdrop-filter:blur(22px) saturate(1.5); }
+.choice:active { transform:scale(.97); }
+#choicePrompt { font-family:var(--font); font-size:22px; font-weight:700; letter-spacing:-.022em; line-height:1.2; color:#fff; text-shadow:none; }
+#choiceSent { color:#8daebd; }
+
+/* barre du haut : verre dépoli flottant */
+html.role-phone #app { padding-top:0; }
+#status { margin:0 -16px; padding:calc(env(safe-area-inset-top) + 12px) 16px 10px; background:rgba(15,24,40,.55); -webkit-backdrop-filter:blur(24px) saturate(1.6); backdrop-filter:blur(24px) saturate(1.6); border-bottom:1px solid var(--glass-line); border-radius:0 0 20px 20px; }
+#status .ibtn { border-radius:50%; background:rgba(222,225,244,.10); border:0; }
+#viewBar h2 { font-family:var(--font); font-weight:600; color:#8daebd; }
+#closeView, #back { border-radius:50%; width:40px; min-height:40px; padding:0; }
+
+/* messages façon iMessage : bulle reçue en verre, bulle envoyée en lilas */
+.bubble { border:0; border-radius:20px 20px 20px 6px; background:rgba(222,225,244,.12); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); font-size:16px; animation:cardIn .4s var(--ease) both; }
+.bubble.me { background:linear-gradient(180deg, #9a92cc, #8980bf); color:#0b1322; border-radius:20px 20px 6px 20px; }
+.bubble.me time { color:rgba(11,19,34,.6); }
+.bubble small { color:#8daebd; font-weight:600; }
+.bubble.tappable { box-shadow:0 0 0 2px rgba(137,128,191,.6); }
+.bubble.tappable::after { color:#8980bf; }
+.chip { border:0; border-radius:22px; background:rgba(137,128,191,.22); color:#dee1f4; font-weight:600; }
+.chip:active { background:rgba(137,128,191,.45); }
+#composer { border-top:1px solid var(--glass-line); }
+
+/* notification : bannière iOS qui descend */
+#notif { background:rgba(24,36,60,.78); -webkit-backdrop-filter:blur(26px) saturate(1.6); backdrop-filter:blur(26px) saturate(1.6); border:1px solid var(--glass-line); border-radius:22px; box-shadow:0 14px 40px rgba(0,0,0,.45); animation:bannerIn .55s var(--spring) both; }
+@keyframes bannerIn { from { opacity:0; transform:translateY(-30px) scale(.96); } to { opacity:1; transform:none; } }
+#notif .n-title { color:#fff; font-weight:600; } #notif .n-icon, #notif .n-app { color:#8daebd; }
+#notif.group { border-color:rgba(137,128,191,.5); } #notif.group .n-icon, #notif.group .n-title { color:#b9b2e6; }
+.sheetbox { background:rgba(24,36,60,.88); -webkit-backdrop-filter:blur(30px) saturate(1.6); backdrop-filter:blur(30px) saturate(1.6); border:1px solid var(--glass-line); border-bottom:0; animation:cardIn .45s var(--ease) both; }
+.memebox input { border-radius:14px; background:rgba(222,225,244,.10); border:1px solid var(--glass-line); font-family:var(--font); }
+.memebox input:focus { border-color:#8980bf; box-shadow:0 0 0 3px rgba(137,128,191,.3); }
+
+/* joystick plus doux */
+.joy { background:radial-gradient(circle at 50% 35%, rgba(222,225,244,.18), rgba(15,24,40,.7) 70%); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border:1px solid var(--glass-line); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 18px 40px rgba(0,0,0,.4); }
+.joyKnob { background:radial-gradient(circle at 35% 28%, #f1eefc, #9a92cc 55%, #6d649f); border:0; box-shadow:0 8px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.6); transition:transform .4s var(--spring); }
+.stArea { border-radius:26px; border:1px solid var(--glass-line); background:rgba(222,225,244,.04); }
+.sz { font-family:var(--font); font-weight:600; transition:color .25s ease, transform .35s var(--spring), text-shadow .25s ease; }
+.stArea[data-zone="0"] .sz[data-k="0"], .stArea[data-zone="1"] .sz[data-k="1"], .stArea[data-zone="2"] .sz[data-k="2"] { transform:translate(-50%,-50%) scale(1.12); }
+
+/* mouvement réduit : plus de transitions ni d'apparitions animées */
+@media (prefers-reduced-motion: reduce) {
+  html.role-solo #app, #stage, #screenText, #gaugeBox, button, .choice, .bubble, #notif, .sheetbox, .joyKnob, .sz { transition:none !important; animation:none !important; }
+  #choiceList > *, #chips > *, #toChoose, #screenText #storyLine { animation:none !important; }
+}
