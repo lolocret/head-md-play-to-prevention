@@ -521,3 +521,6 @@ html.role-phone #choiceView.emojiMode #choiceList.emojis { align-content:start !
 html.role-solo #thread, html.role-solo #list, html.role-solo #journalView { margin-top:44px; }
 html.role-phone #choiceView.emojiMode #choiceList.emojis { align-content:center !important; flex:1 !important; }
 html.role-phone #choiceView.emojiMode .choice.emoji { aspect-ratio:1 / 1.25; }
+
+/* La fleur autour d'Echo est retirée (elle couvrait son visage) : seuls les pétales qui tombent restent. */
+#scene .sprite .hairFlower { visibility:hidden !important; }
