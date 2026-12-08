@@ -400,7 +400,7 @@ Scene.init($("scene"));   // nothing is drawn yet: the pictures load first (see 
 (function loadEverything() {
   $("loaderText").textContent = french ? "Chargement…" : "Loading…";
   const list = [TITLE.image, ...INTRO_ALL.map(p => p.image).filter(Boolean),
-    ...["couloir", "classe", "toit", "serre", "chambre", "altaya"].map(id => `images/${id}.png`),
+    ...["couloir", "classe", "toit", "serre", "chambre", "altaya", "hello"].map(id => `images/${id}.png`),
     ...Scene.characterFiles.map(id => `images/characters/${id}.png`)];
   Object.values(NEXUS.beats).forEach(msgs => msgs.forEach(m => { if (m.image) list.push(m.image); }));
   HostLink.start().then(info => {      // opens the room: the phone joins with the QR code

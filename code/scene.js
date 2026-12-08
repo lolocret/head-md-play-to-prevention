@@ -7,6 +7,7 @@ const Scene = (() => {
     toit: { name: { fr: "Le toit", en: "The roof" }, sky: ["#0b1322", "#4c5b92"], glow: "#8980bf" },
     serre: { name: { fr: "La Serre", en: "La Serre" }, sky: ["#1e2e48", "#0b1322"], glow: "#8daebd" },
     chambre: { name: { fr: "Chez toi", en: "At home" }, sky: ["#4c5b92", "#0b1322"], glow: "#8980bf" },
+    hello: { name: { fr: "Classe 3B", en: "Class 3B" }, sky: ["#4c5b92", "#1e2e48"], glow: "#8980bf" },   // le dessin de la scène 2 : les deux personnages sont déjà dans l'image
     altaya: { name: { fr: "Altaya", en: "Altaya" }, sky: ["#1e2e48", "#0b1322"], glow: "#8980bf" },
   };
   // Characters: shown only when images/characters/<id>.png exists.
@@ -15,7 +16,7 @@ const Scene = (() => {
   // Where each scene happens and who is there (x, y = feet position in %).
   const BEATS = {   // x = middle of the feet, y = feet, both in % of the picture: the feet always stand on the floor of the place
     arrival:        { place: "classe", npcs: [{ id: "kovasko", x: 66, y: 72 }, { id: "echo", x: 54, y: 78 }] },
-    hello:          { place: "classe", npcs: [{ id: "echo", x: 54, y: 78 }, { id: "student", x: 66, y: 74 }] },
+    hello:          { place: "hello", npcs: [] },
     lunch:          { place: "couloir", npcs: [{ id: "echo", x: 31, y: 78 }] },      // next to the bench
     evening:        { place: "chambre", npcs: [] },   // midnight: the player is at home with the phone
     nextday:        { place: "classe", npcs: [{ id: "kovasko", x: 62, y: 80 }] },
